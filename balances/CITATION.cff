@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the paper when using these results or computations."
+type: software
+title: "Counting nonnegative balances at geometric error thresholds"
+authors:
+  - name: "dIHlHIb"
+version: "1.0.0"
+date-released: 2026-12-24
+license:
+  - MIT
+  - CC-BY-4.0
+preferred-citation:
+  type: unpublished
+  authors:
+    - name: "dIHlHIb"
+  title: "Counting nonnegative balances at geometric error thresholds"
+  year: 2026
+  abstract: "AI-assisted research manuscript. No human expert or journal review."

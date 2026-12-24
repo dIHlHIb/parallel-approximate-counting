@@ -1,3 +1,9 @@
+# Version 3 · 24 December 2026
+
+* Added Part IV in the folder [balances](balances/README.md), a separate paper with programs and data. It treats nonnegative balances at the error fractions (2^(d-1)-1)/(2^d-1) and small changes of the tolerance around them.
+* At d = 2 its fixed-dimensional orders were already in Version 2 as Theorems 12 and 14. The orders for several balances and d of at least 3, the two-sided change near a threshold and the explicit bounds on the width are new.
+* Updated the README and citation metadata. The papers, programs, data and Lean files of Parts I to III are unchanged.
+
 # Version 2 · 24 December 2026
 
 * Added Part III with full proofs for prefix accuracy at fixed integer gain, terminal accuracy for an even number of nonnegative balances, and the intermediate growth range for a fixed common gain.

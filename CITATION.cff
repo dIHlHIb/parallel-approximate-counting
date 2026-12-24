@@ -5,7 +5,8 @@ type: software
 authors:
   - name: "dIHlHIb"
 license: MIT
-version: "2.0.0"
+version: "3.0.0"
+date-released: 2026-12-24
 keywords:
   - "deterministic streaming"
   - "approximate counting"
@@ -17,4 +18,12 @@ preferred-citation:
     - name: "dIHlHIb"
   year: 2026
   license: CC-BY-4.0
-  notes: "Version 2 of the research manuscript, 24 December 2026."
+  notes: "Version 3 of the repository, 24 December 2026. The manuscript of Parts I to III is unchanged from Version 2."
+references:
+  - type: unpublished
+    title: "Counting nonnegative balances at geometric error thresholds"
+    authors:
+      - name: "dIHlHIb"
+    year: 2026
+    license: CC-BY-4.0
+    notes: "Part IV, in the folder balances."

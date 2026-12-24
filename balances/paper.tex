@@ -1,0 +1,367 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\banner}[2]{\par{\LARGE\bfseries\centerline{#1}\centerline{#2}}\medskip}
+\newcommand{\lead}[1]{\par\noindent\textbf{#1}\enspace}
+\newcommand{\refentry}[2]{\par\hangindent=23pt\hangafter=1\makebox[23pt][l]{[#1]}#2\par}
+\begin{document}
+\banner{Counting nonnegative balances}{at geometric error thresholds}
+\centerline{\textbf{dIHlHIb}\qquad 24 December 2026}
+
+\lead{Prior work.} Wang [1] studied deterministic parallel binary counting using interval labels. For nonnegative balances, our earlier paper [2, Theorems 12 and 14] gives both parity cases at error $n/3$. Its two-stage construction selects one coordinate to defer after seeing a threshold crossing. We reuse that idea and its paths through pairs of minimum sign counts.
+
+\lead{Contribution.} With simultaneous signed updates, three nonnegative balances at terminal error $3n/7$ require $\Theta(n^{3/2})$ states. We determine the order for every fixed number of balances at a family of geometric thresholds, with explicit bounds that also apply in slowly growing dimension. The new construction advances successive handovers to leave time for repairs. For arbitrary joint encodings we extract service times, sort their releases and bound the displacement of each release by a sequence of cuts. At full stages we also determine how the width changes with sublinear changes in tolerance.
+
+\lead{Review status.} Proofs, programs and text were produced with heavy use of AI systems. Independent AI reviews re-derived the proofs, including the earlier two-stage work. No human expert or journal has reviewed this work.
+
+\section*{1. Problem and results}
+
+A deterministic machine reads a stream of known length $n$. At each time $1,\ldots,n$ the input is an arbitrary vector in $\{-1,0,1\}^k$, subject to every running coordinate sum staying nonnegative. All balances start at zero. There is one initial state. A transition may depend on the time, state and whole letter. At time $n$ each real estimate must be within $\epsilon n$ of its balance for every legal input. No earlier output is required. Let $W(n,k,\epsilon)$ be the minimum possible maximum number of reachable states in any layer including the output layer. Width charges all information retained, even an answer already computed. The clock and the transition tables are free. No communication channels or saved transcripts are available.
+
+\lead{Theorem 1.} For fixed integers $d\ge2$ and $k\ge1$ put
+\[
+ g=\frac{1}{2^d-1},\qquad \alpha=\frac{1+g}{2},\qquad
+ \epsilon=1-\alpha=\frac{2^{d-1}-1}{2^d-1}.
+\]
+When $k$ is not a multiple of $d$, $W(n,k,\epsilon)=\Theta_{k,d}(n^{\lceil k/d\rceil})$. When $k=dm$,
+\[
+               W(n,k,\epsilon)=\Theta_{k,d}(n^{k(m+1)/(k+1)}).       \qquad (1)
+\]
+In particular $k=d$ costs $n^{2d/(d+1)}$ up to constants. For $d=2,3,4$ these powers are $4/3,3/2,8/5$. At $d=3$ and six balances the power is $18/7$. There is no logarithmic divisor at $k=d=3$. The fixed-dimensional $d=2$ orders recover [2].
+
+\lead{Uniform version.} Let $F$ denote the corresponding function $n^{\lceil k/d\rceil}$ or $n^{k(m+1)/(k+1)}$. Set $R=65536k/g$. For $n\ge R^{6(k+1)}$ the proof gives
+\[
+                  R^{-20k}F\le W(n,k,\epsilon)\le R^{8k}F .        \qquad (2)
+\]
+Thus when $k(\log(2k)+d)=o(\log n)$ the error in the exponent is $o(1)$ in absolute terms, even with varying $k,d$. The large horizon is only a sufficient condition. All logarithms are natural unless indicated.
+
+\lead{Sensitivity to the error.} Section 7 gives a two-sided result. For three balances, changing $3n/7$ by $O(n^{3/4})$ leaves the same order of width. For a larger sublinear change $v$, reducing the tolerance costs order $v^2$ states, while increasing it gives order $n^3/v^2$.
+
+\lead{Nearby models.} Braverman et al. [3, Theorems 1.3 and 1.4] study multiplicative accuracy for a strict counter and a direct sum for random majorities. Ganguly [4] studies frequency estimates with error measured against the final vector mass. Jiang, Liu and Yu [5, Corollary 6.1.7 and Remark 6.2.5] extend sketch reductions to strict streams and time-dependent programs. Their exact reduction allows a stream-length bound $R_0^4$ for final radius at most $R_0^{1/3}$. At that horizon a zero answer already covers this radius for our tolerance. He and Yu [6] address additive tracking on binary inputs. None of these statements gives (1). The prefix promise here allows complete cancellation, even in all coordinates at once.
+
+\section*{2. Where the dates come from}
+
+Write $A=\alpha n$ and $P=\epsilon n$. If nothing has been stored about a balance by time $s$, it lies in $[0,s]$. Counting its changes exactly from $s$ to $t$ and forgetting the rest leaves diameter at most $s+2(n-t)$. To fit $2P$ one may end at $t=A+s/2$. In normalized time put
+\[
+ f(y)=\alpha+y/2,\qquad
+ y_j=2\alpha(1-2^{-j})\quad(0\le j\le d).
+\]
+Thus $y_0=0$, $y_{j+1}=f(y_j)$, $y_d=1$, $y_{d-1}=2\epsilon$ and the shortest interval has length $g$. For $d=3$ the dates are $0,4/7,6/7,1$. The ideal intervals use every available step on a row. Even a small rounding loss can invalidate the answers.
+
+\subsection*{Three balances at the first two handovers}
+
+Take $T=\lfloor n^{3/4}\rfloor$ and
+\[
+ a=\lfloor4n/7\rfloor,\quad b=\lfloor6n/7\rfloor-\lfloor T/4\rfloor,\quad
+ c=n-\lfloor T/16\rfloor,\quad r=\lfloor(n-c)/2\rfloor.
+\]
+For sufficiently large $n$ we have $a\ge2T$ and $r\ge1$. On the first two coordinates count deficits from all plus signs, updating by $1-x_i$. Stop one of these counts the first time a deficit reaches or exceeds $T$, breaking ties by smaller index. Continue the survivor exactly to $a$. If neither crossed by $a$, designate the first as the stopped coordinate. Save only its identity and the crossing flag, besides the survivor value.
+
+At $a$ the stopped balance lies in $[0,a-T]$ if it crossed, since its deficit cannot decrease. Otherwise it lies in $[a-T+1,a]$. Both intervals have diameter at most $a-T$. Count this coordinate from $a$ to $b$. Count the third one from $b$ to $c$ using its previous interval $[0,b]$. Finally give the first two roles $r$ steps each. Retain sums shifted by one per counted step, rounding down to multiples of $r$ after each piece. Subtract the known shifts at decoding.
+
+\lead{Example.} For $n=280$ we get $T=68$, $a=160$, $b=223$, $c=276$ and $r=2$. The diagram shows the main pieces and lists the two repairs.
+\par\vskip6pt\begingroup\footnotesize
+\def\slot#1#2{\hbox to #1pt{\vrule height12pt depth5pt\hfil#2\hfil}}
+\centerline{\vbox{\hrule\hbox{\slot{206}{Survivor, 1 to 160}\slot{105}{Stopped, 161 to 223}\slot{94}{Third, 224 to 276}\vrule}\hrule}}
+\centerline{277 to 278, survivor again\qquad 279 to 280, stopped coordinate again}
+\par\endgroup\vskip6pt
+
+The respective diameter bounds are $238,204,232$, all at most $240$. If one starts the last count at $240$ instead and still stops at $276$, histories with identical counted letters can differ by $248$. The early finish of the second count matters.
+
+In general the diameters are at most
+\[
+ 2(n-a-r)+2(r-1),\qquad a-T+2(n-b-r)+2(r-1),\qquad
+ b+2(n-c)+r-1 .
+\]
+Each is at most $6n/7$ since $a\ge4n/7-1$, $T\ge4\lfloor T/4\rfloor$, $\lfloor T/4\rfloor\ge4\lfloor T/16\rfloor$ and $2r\le n-c$. Midpoints decode. Before the first crossing the width is at most $T^2$. Later one exact field and two coarse fields suffice up to a constant factor, costing $O(n(n/T)^2)$. Both bounds have order $n^{3/2}$. The lower bound below also covers machines that never store separate counts.
+
+\section*{3. Construction for any number of stages}
+
+Write $m=\lceil k/d\rceil$ and $a_j=\lfloor n y_j\rfloor$. A row can count one coordinate exactly at a time. The schedule is a choice in the construction. Competing programs may encode all coordinates jointly. Dates label boundaries, so $[s,t)$ means serving the letters numbered $s+1,\ldots,t$. A field holds the sum of $1+x_i$ over its served positions, less any rounding losses. If the starting balance at $s$ is in $[l,l+D]$, $C$ positions are served, and $v$ is the retained sum after $h$ roundings to multiples of $r$, then the final balance lies in the interval with lower endpoint $l+v-(n-s)$ and diameter
+\[
+                 D+2(n-s-C)+h(r-1).                              \qquad (3)
+\]
+This follows by adding the missed shifted letters in $[0,2]$ and the losses of at most $r-1$ per rounding. The decoder knows the calendar and any role flag. There is no need to store $C$ or the actual loss. One can reactivate a coarse field by adding new shifted letters directly to its value.
+
+Place one job per coordinate in the first $k$ cells of $d$ successive stages of $m$ rows, filling each stage in row order. In the ordinary calendar a job of stage $j$ is served from $a_{j-1}$ to $a_j$. Its initial interval is $[0,a_{j-1}]$. The main piece before rounding gives diameter at most
+\[
+                  a_{j-1}+2(n-a_j)\le2P+2 .                      \qquad (4)
+\]
+For $j=d$ the right boundary is exact and the $+2$ can be dropped. Each earlier job gets another $r$ positions at the end. Rounding twice and serving these positions changes the right side by $2(r-1)-2r=-2$.
+
+\lead{If a cell is vacant.} Put $r=\lfloor gn/(2k)\rfloor$. At least one row of the final stage is vacant. Its length is at least $gn$, so all the extra pieces fit without overlap. Keep the last-stage counts exact. At most $m$ running or exact fields and at most $k$ fields in total are used. A running field has at most $2n+1$ values and a saved field at most $1+2n/r$. Padding to $m$ running slots gives width at most $(2n+1)^m(1+2n/r)^{k-m}$.
+
+\lead{When all cells are needed.} Here $k=dm$. Put
+\[
+       T=\lfloor n^{k/(k+1)}\rfloor,\qquad t_j=\lfloor T/4^{j-1}\rfloor
+              \quad(1\le j\le d),\qquad r=\lfloor t_d/(k-m)\rfloor.
+\]
+Use the $m$ first-stage jobs and one additional coordinate from the second stage. Count these $m+1$ deficits until the first crossing as in Section 2. Retire the lowest crossing index. Without a crossing by $a_1$, retire a fixed index and save the opposite flag. Assign the $m$ survivors in index order to stage one. Count them exactly to $a_1$ and convert each deficit $v$ to the shifted sum $2a_1-v$. Assign the retired index to row one of stage two. These roles require only the index and one bit. An entire crossing letter is processed by one transition, even when several deficits cross together.
+
+Leave all other rows on their ordinary dates. For row one put $b_1=a_1$, $b_j=a_j-t_j$ for $2\le j\le d$. Stage two has prior diameter at most $a_1-T$, by the selection. Every later stage on that row has prior diameter at most $b_{j-1}$. Thus each stage $2\le j\le d$ on row one replaces the prior diameter in (4) by at most $a_{j-1}-t_{j-1}$ while ending $t_j$ positions earlier. Since $t_{j-1}\ge4t_j$, this improves (4) by at least $2t_j$. In particular the last of these jobs, ending at $n-t_d$, can be rounded once and left idle thereafter, since $r-1\le t_d$.
+
+Serve all $k-m$ pre-final jobs for another $r$ steps each, consecutively on row one in $[n-t_d,n)$. Round down after each main piece of these jobs and again after the extra piece. Do not round final-stage jobs on the other rows. Equation (3) now gives diameter at most $2P$ on every coordinate. This is where the slack from the first crossing pays for every later handover.
+
+\lead{Size bounds.} For full stages under the horizon in (2), $T/n\le R^{-6}$, $a_1\ge2T$, each main piece is positive, and $r\ge T/(4^d k)\ge1$. Indeed $T\ge R^{6k}/2\ge4^d k$ and the two floors each retain at least half their arguments. Before selection there are at most $T^{m+1}$ possibilities, with no intermediate layer on the crossing transition. Afterwards a bound including role choices is
+\[
+            2(m+1)(2n+1)^m(1+2n/r)^{k-m}.
+\]
+Indeed at most $m$ fields are exact at any time, and padding to $m$ exact fields can only increase the product. The extra rounding of the last job on the distinguished row is essential for this bound. Using $n^k<(2T)^{k+1}$ and $3\cdot4^d k\le R^3$ gives the upper half of (2). For a vacant cell $r\ge gn/(4k)$ gives the same upper multiplier directly. All smaller horizons for fixed parameters may use exact counts.
+
+
+\section*{4. Extracting work from a joint machine}
+
+Fix a correct width-$w$ program. We use a random experiment only to find paths and count how many of them one vertex could cover. The program itself is deterministic. The paths impose no independence assumption on its states or on input words. The following construction is a version of the two-stage argument [2]. We include the details because an illegal minus sign could invalidate all the subsequent counting.
+
+At a state at time $j$ consider all legal histories using only signs, and ignore states with no such history. For coordinate $i$ let $a_i$ be the minimum number of plus signs and $z_i$ the minimum number of minus signs. Put $h_i=a_i+z_i$. The two minima can come from different histories. The possible balances have diameter $2(j-h_i)$. Appending all plus signs to every history preserves this diameter within a single output state. Consequently
+\[
+                a_i\ge j/2,\qquad h_i\ge j-P,\qquad h_i(n)\ge A.     \qquad (5)
+\]
+A joint letter with a minus in column $i$ is legal for all histories in that column exactly when $2a_i>j$. If we meet this test in every minus column, every witness survives. Both successor minima are then at most their old values plus their respective increments. A merger with other histories can decrease them.
+
+\subsection*{Reference paths and the last unpaid increase}
+
+Set $\delta=R^{-6}$. Take an integer $T\ge1$ with $\tau=T/n\le\delta$. Independently in each coordinate choose an integer $c$ uniformly from $[T,2T]$ and a real $b$ uniformly from $[1/16,1/8]$, all choices independent. Omit the index $i$ for one column. For $v_+=\max(v,0)$ put
+\[
+      e(r)=\lfloor b(r-P)_+\rfloor,\qquad
+      V(r)=(r-e(r),c+e(r)),\quad r=0,1,\ldots .
+\]
+The path increases one entry by one at each step, and both entries tend to infinity. The rank $r(j)$ is the least index at which $V(r)$ dominates $(a,z)$ componentwise. It starts at zero. Call a departure tight, with indicator $I(j)=1$, if the pair equals $V(r(j))$. Otherwise $I(j)=0$.
+
+On a tight departure request the sign corresponding to the next unit edge, with the first entry for plus. Otherwise request an increment in a strictly slack entry, preferring the first. Override a minus by plus whenever $2a=j$. Assemble these choices into one letter. Without an override the dominance and the successor inequalities give
+\[
+                     r(j+1)\le r(j)+I(j).                           \qquad (6)
+\]
+On an override $j$ is even. The second entry of the old reference still suffices. The least index whose first entry is at least $j/2+1$ is
+\[
+       q=1+\lfloor j/2+b(j/2-P)_+/(1-b)\rfloor .
+\]
+Indeed the first entry equals the ceiling of $r-b(r-P)_+$, so the unrounded value must strictly exceed $j/2$. The new rank is at most $\max(r(j),q)$. Since $b/(1-b)\le1/7$, $q\le j+1$. This and (6) give $r(j)\le j$ on our trajectory, including after mergers.
+
+Define $s$ to be the endpoint $j+1$ of the last actual violation of (6), or zero if there is none. At a violation the bound must come from $q$. Hence
+\[
+ r(s)\le s/2+1+(s-2P)_+/8,\qquad A-2T\le r(n)\le r(s)+n-s .
+\]
+The terminal lower bound follows from (5) and $h\le c+r$. If $s>2P$, subtraction gives $3(s-2P)/8\le2T+1$. In all cases
+\[
+            s\le2P+8T,\qquad r(s)\le s/2+2T .                     \qquad (7)
+\]
+
+\lead{Paid departures.} Set $p_i=\min(s_i,2P)$ and let $u_i(x)$ equal $I_i(j)$ on the cell $[j,j+1)$ when $j\ge s_i$, and zero on earlier cells. These functions simply record step counts in units of time. By (7), $u_i$ is supported to the right of $p_i$ and $r_i(s_i)\le p_i/2+6T$. Summing (6) only after $s_i$ gives
+\[
+ M_i=\int_0^n u_i\,dx\ge A-p_i/2-8T .                              \qquad (8)
+\]
+For every $j\ge s_i$ we will use both directions of the same estimate,
+\[
+ A-2T-\int_j^n u_i\,dx\le r_i(j)\le r_i(s_i)+\int_{s_i}^j u_i\,dx . \qquad (9)
+\]
+These statements allow arbitrary downward jumps. There is no assertion that the program maintained a count or used a single uninterrupted run.
+
+\subsection*{What one fixed vertex can cover}
+
+Tightness forces $r=h-c$ and $z=c+\lfloor b(h-c-P)_+\rfloor$. With $b$ fixed there are at most two possible integer caps. The real function inside the combined floor grows by at least $7/8$ per unit of $c$. Thus tightness costs probability at most $2/T$. Call a tight departure high if its rank is at least $P+gn/4$. Conditional on a cap, high tightness restricts the slope to an interval of length at most $4/(gn)$, so costs at most $64/(gn)$ in probability.
+
+Write $N_j=\sum_i I_i(j)$, let $B_j$ indicate the presence of a high tight column and define
+\[
+ X_\ell=\sum_{j=0}^{n-1}(N_j-\ell)_+,\qquad
+ Y=\sum_{j=0}^{n-1}(N_j-m)_+\,B_j .
+\]
+Here $m=\lceil k/d\rceil$. With expectation over the reference choices,
+\[
+ \text{E}\,X_\ell\le R^{3k}nw/T^{\ell+1}\quad(0\le\ell<k),
+ \qquad \text{E}\,Y\le R^{3k}w/T^m .                              \qquad (10)
+\]
+For $X_\ell$ choose $\ell+1$ indices. For $Y$ specify one high index and $m$ other tight indices. The product estimates hold at a fixed candidate state with fixed labels. Take a union over choices and states, bound the excess by $k$ and sum over departures. The factors are at most $k\,2^k2^{\ell+1}$ and $k^2 2^k2^m64/g$, respectively, both at most $R^{3k}$. We never condition on arrival at a vertex, on the last violation time, or on a partition inferred from the path.
+
+
+\section*{5. A deterministic lemma on the handovers}
+
+Here is the counting argument independently of the machine. There are $d$ blocks of $m$ columns, $k=dm$. Set $D_j=ny_j$ for $0\le j\le d$, so $D_{j+1}=A+D_j/2$. Column $i$ has release $p_i\in[0,2P]$, service $0\le u_i\le1$ supported on $[p_i,n]$, and allowance $\sigma_i\ge0$. Piecewise constant functions suffice. Suppose
+\[
+ M_i=\int_0^n u_i\ge A-p_i/2-\sigma_i,\qquad
+ q_i=M_i-(A-p_i/2-\sigma_i).
+\]
+Write $U=\sum_i u_i$, $e=\int_0^n(U-m)_+$, $Z=\int_0^n(m-U)_+$ and $H=e+\sum_i\sigma_i$. Sort columns by release, breaking ties arbitrarily, and split the list into consecutive blocks of size $m$ numbered from zero. Write $\Delta_i=p_i-D_j$ in block $j$.
+
+\lead{Lemma 2.} Missing capacity and individual surpluses satisfy
+\[
+                     Z+\sum_i q_i\le 2^d H.                       \qquad (11)
+\]
+Every $|\Delta_i|$ and every within-block spread of releases is at most $m2^{d+1}H$. If $U(t)>m$, at least one column active at $t$ has remaining service at most $(m+1)2^{d+1}H$. For step functions we take values on the right, so the remaining service includes the current step at an integer departure.
+
+\lead{Proof.} Let $S_j$ be the sum of displacements in blocks strictly before $j$. Put $C_j=2H+S_d-S_j$. Since each ideal demand is $D_{j+1}-D_j$,
+\[
+       mn+e-Z=\sum_i M_i=mn-S_d/2-\sum_i\sigma_i+\sum_i q_i .
+\]
+Thus $C_0=2(Z+\sum_i q_i)\ge0$, while $C_d=2H$. The crucial inequality links consecutive values.
+
+Cut at $x_j$, the latest release of block $j$. Write $B(j)$ for this block of indices and $B(\ge j)$ for all indices in this and later blocks. Let $L_j$ be the service of all earlier blocks on $[x_j,n]$ plus the unused time $\int_{p_i}^{x_j}(1-u_i)$ summed over $i\in B(j)$. Then
+\[
+       \int_{x_j}^n U=L_j+\sum_{i\in B(\ge j)}M_i-\sum_{i\in B(j)}(x_j-p_i).
+\]
+Indeed later blocks have done no work before the cut. In the current block the subtracted quantities are the largest possible services before the cut, so their unused parts must be restored. Earlier blocks contribute only their remainders. This also explains why arbitrary ties cause no problem.
+
+The demand sum on the right is at least $m(n-D_j)-(S_d-S_j)/2-\sum_{i\in B(\ge j)}\sigma_i$. The subtracted sum equals $m(x_j-D_j)-(S_{j+1}-S_j)$. Comparing with capacity $m(n-x_j)+e$ gives
+\[
+ L_j\le H+(S_d-S_j)/2-(S_{j+1}-S_j)=C_{j+1}-C_j/2.               \qquad (12)
+\]
+Since $L_j\ge0$, the $C_j$ are nonnegative by forward induction. Backwards from $C_d=2H$ we have $C_j\le2^{d-j+1}H$, proving (11).
+
+\subsection*{How far can a block move?}
+
+Let $V_j=\max(0,x_j-D_j)$. We have $V_{d-1}=0$ because $D_{d-1}=2P$. For a column $i$ in block $j<d-1$, service through $x_{j+1}$ is at most $x_{j+1}-p_i$, and the rest is included in $L_{j+1}$. Hence
+\[
+ D_{j+1}-D_j-\Delta_i/2-\sigma_i\le M_i
+ \le D_{j+1}-D_j+V_{j+1}-\Delta_i+L_{j+1}.
+\]
+It follows that $V_j\le2(V_{j+1}+L_{j+1}+H)$. Adding $C_{j+1}$ and using (12) at the next cut yields
+\[
+ V_j+C_{j+1}+2H\le2(V_{j+1}+C_{j+2}+2H).
+\]
+The last block starts this induction at $4H$. Thus $V_j+C_{j+1}\le(2^{d-j+1}-2)H$. The sum of displacements in block $j$ equals $C_j-C_{j+1}\ge-C_{j+1}$. As each is at most $V_j$, each is at least $-C_{j+1}-(m-1)V_j$. This bounds both the magnitudes and the spread as claimed.
+
+If $U(t)>m$, more than $m$ columns are active. Choose two from distinct blocks, with $j$ the later block. Before $x_j$ the earlier column can still work for at most the within-block spread of block $j$, since one member of that block has already started. Its remaining work from $x_j$ onward is at most $L_j\le C_{j+1}$. The same bound suffices if $t\ge x_j$. Adding these two estimates proves the lemma.
+
+\lead{When demand and capacity match exactly.} When $H=0$ each release equals its ideal date. Also $L_j=0$ for every cut. Each block therefore fills precisely its appointed interval, up to sets of measure zero. For $d=3,m=1$ these are $[0,4n/7]$, $[4n/7,6n/7]$ and $[6n/7,n]$. The useful part for the lower bound is that a nonzero $H$ moves the boundaries by at most a constant times $H$.
+
+\section*{6. Counting states near the end}
+
+Return to Section 4 with $m=\lceil k/d\rceil$. On the chosen trajectory the releases and services from (8) satisfy the hypotheses of Lemma 2 with allowances $8T$ whenever we take a subfamily of $d$ times the desired number of rows. Put $\delta=R^{-6}$ as before. We use
+\[
+    2^d(1+8k)\le R,\qquad (m+1)2^{d+1}(1+8k)\le R^2 ,
+\]
+which follow from $2^d=1+1/g$ and $R=65536k/g$.
+
+\lead{An incomplete final stage.} Suppose $d$ does not divide $k$ and $w<R^{-20k}n^m$. Take $T=\lfloor\delta n\rfloor\ge\delta n/2$. Then $w/T^m\le R^{-13k}$. By (10) there is a trajectory with $X_{m-1}\le\delta n$. Choose any $d(m-1)$ columns. Their paid overload above $m-1$ is at most $X_{m-1}$, so (11) bounds their missing capacity by $R\delta n$. For $m=1$ the empty subfamily has zero missing capacity. Any additional column can use this missing capacity plus at most $X_{m-1}$, by the pointwise excess bound on all the columns. Yet it needs at least $A-P-8T\ge(g-8\delta)n$ from (8), more than $(R+1)\delta n$. This contradiction proves the lower bound in this case.
+
+\subsection*{Full stages and two scales of precision}
+
+Now $k=dm$. Suppose $w<R^{-20k}F$ and take $T=\lfloor n^{k/(k+1)}\rfloor$. As $F\le(2T)^{m+1}$, $w/T^{m+1}\le R^{-19k}$. By (10) and Markov's inequality, with probability at least $3/4$ we have
+\[
+                         X_m\le\delta n,\qquad Y\le T .            \qquad (13)
+\]
+The two failure bounds sum to at most $(R^6+1)R^{-16k}$. Fix such a path.
+
+For all the paid functions, $e\le X_m$. First use Lemma 2 with $H\le(1+8k)\delta n$. At a departure $j$ with $U(j)>m$, some paid column has remaining service at most $R^2\delta n$. For this column (9) gives
+\[
+                r_i(j)\ge A-2T-R^2\delta n\ge P+gn/4.
+\]
+Here $A-P=gn$ and $(2+R^2)\delta\le3g/4$. It is tight since it is paid. Thus every paid excess is counted in $Y$, with at least its full multiplicity. The second bound in (13) improves $e\le\delta n$ to $e\le T$. This step uses the high-rank slope test on a fixed vertex before any groups have been selected.
+
+Apply (11) again with $H\le(1+8k)T$. There are at most $RT$ missing slots. Every column has $q_i\le RT$, and (9) now yields for all $j\ge s_i$
+\[
+       r_i(j)\le p_i/2+6T+M_i\le A+(R+6)T.                         \qquad (14)
+\]
+In particular a large number of downward jumps does not invalidate the bound. The two uses of the lemma have distinct functions. The first identifies a high tight label in every overload. The second controls the precision of every label, even one that is loose.
+
+\subsection*{A common departure and a count of states}
+
+Take the last $L=16RT$ departures, at $n-L,\ldots,n-1$. All occur after the last violations by (7), since $(16R+8)\delta<g/2$. At least $7/8$ of these departures have at least $m$ paid columns, since each exception costs a whole missing slot. The probability of (13) is at least $3/4$. Averaging the time fraction over paths, we find a deterministic departure $j$ where with probability at least $1/2$ there are at least $m$ tight columns and (14) holds on every column.
+
+Fix a candidate vertex there and restore $c_i,b_i$ as cap and slope. By (5), $h_i\ge A-L$. In particular
+\[
+       d_i=h_i-c_i-P\ge gn-L-2T\ge gn/2 .
+\]
+Write $G_i=c_i+r_i(j)-h_i$. This nonnegative gap is zero exactly at tightness. By (14),
+\[
+      G_i\le L+(R+8)T\le20RT .
+\]
+For any integer $J\ge0$, the condition $G_i\le J$ is equivalent to domination at index $h_i-c_i+J$, by monotonicity of the reference path. The two entries at this index give the single interval
+\[
+                 z_i-c_i\le b_i(d_i+J)<z_i-c_i+J+1 .
+\]
+For a fixed cap its probability is at most $16(J+1)/(d_i+J)$. Use $J=0$ for a tight column and $J=20RT$ for every other column. The two bounds are at most $32/(gn)\le R^3/n$ and $672RT/(gn)\le R^3T/n$, respectively.
+
+For any prescribed set of $m$ tight columns the necessary conditions just obtained are separate restrictions on independent choices at the fixed vertex. Taking the union over at most $2^k$ sets and $w$ vertices yields
+\[
+   \frac12\le w R^{4k}\frac{T^{k-m}}{n^k}
+           \le R^{4k}\frac{w}{T^{m+1}}< R^{-15k}.
+\]
+Here $T^{k+1}\le n^k$. This contradiction proves (2), and thus Theorem 1.
+
+
+\section*{7. Moving the tolerance}
+
+For fixed $d,m$ the two counts in Section 6 also locate the transition to either side of the full calendar. Write $W_E=W(n,k,E/n)$, so the subscript is the absolute tolerance, and let $N=n^{k/(k+1)}$.
+
+\lead{Theorem 3.} Let $k=dm$ with $d\ge2$, $m\ge1$ fixed. For every sequence $v=v(n)\ge0$ with $v=o(n)$,
+\[
+      W_{P-v}=\Theta_{k,d}((N+v)^{m+1}),\qquad
+      W_{P+v}=\Theta_{k,d}(\frac{n^k}{(N+v)^{k-m}}).     \qquad (15)
+\]
+For three balances at $P=3n/7$ the scale is $n^{3/4}$. A change of $n^{9/10}$ gives power $9/5$ on the stricter side and $6/5$ on the looser side, compared with $3/2$ at the threshold.
+
+\subsection*{Constructions}
+
+For the looser tolerance and $v\le N$ use Theorem 1. For $v>N$ keep the ordinary full calendar, round every pre-final job once to a multiple of $\lfloor v\rfloor$ and keep the last jobs exact. Equation (4) plus this one loss is at most $2P+2v$. The width is $O_{k,d}(n^m(n/v)^{k-m})$.
+
+For the stricter tolerance set
+\[
+ h=\lceil2v\rceil,\quad T=\lceil16\cdot4^d k(N+v+1)\rceil,
+ \qquad t_j=\lfloor T/4^{j-1}\rfloor,\quad
+ r=\lfloor t_d/(2(k-m))\rfloor .
+\]
+Move every internal boundary $a_j$ of Section 3 to $a_j-h$. Use this first boundary for the selection deadline. Additionally advance the ends of stages $2$ through $d$ of the distinguished row by $t_j$ as before, ending at $n-t_d$. All durations are positive and $a_1-h\ge2T$ eventually since $T=o(n)$. Here $r\ge1$ and $r\ge2h$, since $t_d\ge64k(v+1)-1$.
+
+Give each pre-final job $r+2h$ additional steps. These fit since $r+2h\le2r$. Its main diameter is at most $2P+2+2h$ by (4) and the saving $t_{j-1}-2t_j\ge0$ on the distinguished stages starting with stage two. The two roundings and the extra steps change this by $2(r-1)-2(r+2h)=-2-4h$. The ordinary final jobs start with diameter at most $2P-h$. On the distinguished row this diameter is further reduced by $t_{d-1}$, covering both an early stop of $t_d$ and one loss $r-1$. This proves the desired error. As $r$ is of order $T$, the width is
+\[
+ O_{k,d}(T^{m+1}+n^k/T^{k-m})=O_{k,d}((N+v)^{m+1}).
+\]
+
+\subsection*{Converses}
+
+Keep the common pivot $P$ in every reference path, even when the tolerance changes. Only the demand and height consequences of correctness need adjustment. If a uniform lower factor failed as $n$ grows and $v/n$ tends to zero, we could take a sequence along which the ratio of the width to the proposed expression tends to zero. The constants in the estimates depend only on $k,d$.
+
+\lead{Stricter.} Suppose $w=o((N+v)^{m+1})$. By Theorem 1 and monotonicity this requires $v/N\to\infty$. Put $T=\lfloor v/(100k2^d)\rfloor$. Since $w=o(T^{m+1})$ and $T=o(n)$, (10) gives (13) with probability tending to one. The machine meets the original tolerance, so Section 6 still gives $e\le T$. But $r_i(n)\ge A+v-2T$ now forces $M_i\ge A-p_i/2-8T+v$. With allowances $8T$ in (11) this implies
+\[
+                       kv\le2^d(1+8k)T ,
+\]
+contrary to the choice of $T$.
+
+\lead{Looser.} Set $T=\lceil N+v\rceil$. If $w=o(n^k/T^{k-m})$, then $w=o(T^{m+1})$ as $T^{k+1}\ge n^k$. Again (13) holds with probability tending to one. At every vertex (5) now gives $h_i\ge j-P-v$, and $r_i(n)\ge A-2T-v\ge A-3T$. The same last-violation calculation gives
+\[
+       3(s_i-2P)_+/8\le2T+v+1,\quad
+       s_i\le2P+11T,\quad r_i(s_i)\le p_i/2+9T .
+\]
+Thus Lemma 2 applies with allowances $12T$. In the first count the remaining service at an overload is at most $(m+1)2^{d+1}(1+12k)\delta n\le R^2\delta n$. Since $T/n\le\delta$ eventually, the lower rank bound $A-3T-R^2\delta n$ still exceeds $P+gn/4$. Hence $e\le T$. The second count gives at most $2^d(1+12k)T\le RT$ missing slots and surplus, and $r_i(j)\le A+(R+9)T$ after release.
+
+Use the same last $16RT$ departures. They are past every release and a fixed departure again has probability at least $1/2$ of the rank caps and $m$ tight columns. Here $h_i\ge A-(16R+1)T$, so $d_i\ge gn/2$ eventually and $G_i\le(17R+12)T\le20RT$. The fixed-vertex union in Section 6 therefore still gives $1/2\le wR^{4k}T^{k-m}/n^k$, a contradiction. This proves (15).
+
+\lead{Which times are forced?} For a width at most $C N^{m+1}$ at the exact threshold, choose $T=\lceil cN\rceil$ with $c$ a sufficiently large constant depending on $C,k,d$. The two Markov bounds from (10) sum to at most $(1+1/\delta)R^{3k}C/c^{m+1}$, which can be made less than $1/4$. Thus (13) and $e\le T$ hold with probability at least $3/4$ in this experiment. By Lemma 2 and (7) all the sorted last-violation times are then within $O_{C,k,d}(N)$ of the ideal dates. This statement concerns the extracted trajectories. The program need not explicitly switch counters.
+\section*{8. Exact checks}
+
+The proof does not assume that the machine is a product of counters. The only product used in the lower bound is the distribution on reference paths. The two handovers in Section 2 illustrate why an arbitrary order of rounding operations would be unsafe. At $n=280$, dropping the first deficit certificate and using the same second schedule can leave diameter $270$ in that field. An all-plus column ends at $280$. Another is zero up to $160$, uses plus signs through $223$, decreases until the last two steps and ends with two plus signs at balance $10$. Both have the same served changes. For the other failure in Section 2 take all pluses, or zeros up to $240$, then $36$ pluses and four minuses. The final balances are $280$ and $32$.
+
+\lead{Exact service experiment.} For $k=d=3$ and $n$ a multiple of seven, give one unit of service per step to at most one column, ignoring the small allowances in (8). The best twice-credit of a column at step $j$ is
+\[
+    H(j)=\max_{0\le s\le j}(s+2\sum_{s<t\le j}u(t))
+        =\max(j,H(j-1)+2u(j)),
+\]
+where here $u(t)$ is a binary assignment to step $t$ and $H(0)=0$. Enumerating all joint assignments by this recurrence and requiring $H(n)\ge2A$ in every column gives six assignments each for $n=7,14,21,28,35$. An independent enumeration of sorted integer releases gives only $(0,4n/7,6n/7)$. It compares each suffix of the sorted demands $\lceil A-s/2\rceil$ to its available length, which suffices by scheduling latest releases first into the rightmost free positions. At $n=14$, allowing at most one extra simultaneous assignment over the whole horizon raises the count to $11910$. Exact rigidity alone would be insufficient for the proof.
+
+\lead{Machine checks.} We computed exact one-coordinate minimum widths for $1\le n\le8$ and every integer allowed diameter from zero through $n$. At $n=8$ the widths in this order are $9,7,5,4,4,3,3,2,1$. Each state holds a set of possible balances. On each letter its legal image must stay together. A contained set may follow the state of a superset. Whenever too many sets remain, branch over all pairwise unions of permitted diameter. Otherwise keep the sets separate until forced to merge. This preserves feasibility because a finer partition can mimic every transition of a coarser one. Appending pluses rules out any excessive intermediate diameter.
+
+For $k=d$ and $1\le n\le2^d-1$, the permitted diameter lies in $[n-1,n)$. The $2^k$ corners with entries zero or $n$ need distinct outputs. Storing just the indicator of a final plus in each coordinate gives intervals $[1,n]$ and $[0,n-1]$, so the bound is attained. We propagated exact counts of legal words by balance for $d=2,3$ throughout this range.
+
+For two sign coordinates the first joint step is forced. We tried all $4096$ pairs of two-state transition tables on the reachable source at the second step and both sources at the third step. There were $12800$ cases in which only some histories at a source could take a letter. The universal test in Section 4 rejected all of them. A separate exact scan checked $4575$ rank cases and $4965$ instances of the final interval equivalence. At $n=49$, $P=49/3$, $b=1/8$ and $c=8$, the tight label $(24,8)$ at time $48$ illustrates a forced plus that can raise the rank from $24$ to $26$.
+
+\lead{Schedule checks.} Across four three-balance horizons we propagated sets of possible true balances at each retained field value, starting each role from its entire permitted interval. At $n=280$ the worst diameters in this enlarged experiment were $238$ for the survivor, $204$ and $179$ for the two retirement flags, and $232$ for the third coordinate. We checked $54$ calendars with $284$ jobs including perturbed tolerances, and $15521$ small tables of binary service with half-integer releases for the cut bounds. The accompanying programs and reference data specify the finite ranges exactly.
+
+\section*{9. Limits}
+
+All results concern deterministic terminal answers under the nonnegative prefix promise. We do not address randomized failure, an unrestricted negative balance, messages between separate players, accuracy proportional to elapsed time, or a stream updating just one named coordinate per step. The perturbation result assumes full stages and fixed dimension. It leaves general fixed tolerances between thresholds and sharp leading constants open. The finite computations test proof steps and examples. The asymptotic conclusions depend on the mathematical arguments.
+
+\section*{References}
+\refentry{1}{Yichuan Wang. Tight streaming lower bounds for deterministic approximate counting. SODA 2025. arXiv:2406.12149, Section 5.}
+\refentry{2}{dIHlHIb. Critical widths for parallel approximate counting. Version 2, 24 December 2026. Parts II and III, Sections 9 and 12. github.com/dIHlHIb/parallel-approximate-counting.}
+
+\refentry{3}{Mark Braverman, Sumegha Garg, Qian Li, Shuo Wang, David P. Woodruff and Jiapeng Zhang. A new information complexity measure for multi-pass streaming with applications. arXiv:2403.20283, 2024.}
+\refentry{4}{Sumit Ganguly. Lower bounds on frequency estimation of data streams. Author manuscript, IIT Kanpur, csr-full.pdf.}
+\refentry{5}{Cheng Jiang, Yinchen Liu and Huacheng Yu. Turnstile streaming algorithms might (still) as well be linear sketches, for polynomial-length streams. arXiv:2604.22052, 2026.}
+\refentry{6}{Jun He and Deying Yu. Finite-horizon observability and streaming complexity of softmax attention. arXiv:2612.10650, 2026.}
+\end{document}
