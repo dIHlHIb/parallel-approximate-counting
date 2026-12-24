@@ -1,0 +1,16 @@
+{
+  "adaptive_paths": 102400,
+  "all_small_machines": 4096,
+  "brute_programs": 112,
+  "composed_programs": 6,
+  "envelope_w2_k2_m1_n2": 0,
+  "exact_extrema_programs": 710,
+  "large_piece_endpoints": 52288,
+  "large_thresholds": 14588,
+  "large_weak_cases": 96,
+  "mutant_outputs_rejected": 8,
+  "rank_pairs": 28899,
+  "raw_words": 50960,
+  "schedules": 1472,
+  "weak_convolutions": 24
+}

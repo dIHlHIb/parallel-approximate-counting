@@ -1,0 +1,367 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\banner}[2]{\begin{center}\LARGE\bfseries #1\\[3pt]#2\end{center}}
+\newcommand{\lead}[1]{\par\noindent\textbf{#1}\enspace}
+\newcommand{\refentry}[2]{\par\hangindent=23pt\hangafter=1\makebox[23pt][l]{[#1]}#2\par}
+% For Part I only, define \CoreOnly before loading this file.
+\begin{document}
+
+\banner{Critical widths for parallel}{approximate counting}
+\centerline{\textbf{dIHlHIb}\qquad 24 December 2026}
+
+\lead{Abstract.} Wang established the order of the number of bits needed to count parallel binary streams with additive error $n/3$. We determine the width up to constant factors for every fixed number of streams and every fixed vector of linear tolerances. Three streams at error $n/3$ require $\Theta(n^{3/2}/\sqrt{\log n})$ states. The logarithm comes from the first integer threshold in the sum of the required accuracies. We also determine the transition on either side of each integer. Theorem 2 confirms $\Omega(k\log n)$ bits. The stronger width proposal $(cn)^k$ fails by time sharing.
+\ifdefined\CoreOnly\else
+When $n$ and $k\log\log n/\log n$ diverge, requiring error $t/3$ at every time $t$ costs an extra $(1+o(1))k\log_2\log n$ bits. Under parallel insertions and deletions with nonnegative balances, the leading coefficient of $k\log_2 n$ at terminal error $n/3$ is $1/2$ as $n,k$ grow.
+\fi
+
+\lead{Authorship and review.} The proofs, programs and text were produced with heavy use of AI systems. Independent AI reviews re-derived the proofs in earlier versions of this text. It was then condensed without changing a theorem. No human expert or journal has reviewed this work.
+
+\section*{Part I. Terminal counting}
+\subsection*{1. The question and prior work}
+
+Wang [1] studies a deterministic machine reading $n$ successive vectors in $\{0,1\}^k$. It starts in one state. Each transition can use the time, current state and entire input vector. From the terminal state alone it must give real estimates of all $k$ column sums on every input. Width is the maximum number of reachable states in any layer, including the output layer. This is the layered read-once branching program model. The clock and the transition tables are free. All retained answers count towards width.
+
+Wang's Theorem 5.1 gives width $n^{\Omega(k)}$ at error $n/3$ in his regime. His Open Problems 1.8 and 5.7 ask if width $(cn)^k$ is necessary for some $c>0$. The surrounding discussion distinguishes this from the known order in bits. All references to [1] use the full version.
+
+\lead{A short answer.} For $k=2$, $n=6b$, count the first stream on the first $3b$ rounds, retaining $u=\lfloor\text{count}/b\rfloor$. Count the second stream on the last $3b$ rounds, obtaining $v$. The totals lie in $[ub,ub+4b]$ and $[v,v+3b]$. Return the midpoints. Width $4(3b+1)$ suffices, switching on the first letter of the second half.
+
+\lead{The critical case.} With three streams, counting one third of each and ignoring the rest consumes the entire error budget. A single unit of rounding at a switch can invalidate an answer. How much precision is needed if the machine can encode all three counts jointly? We show that the optimal width lies strictly between linear and quadratic.
+
+\subsection*{What is new}
+
+Wang's rectangle method [1, Proposition 5.3 and Lemma 5.5] nearly gives the nonintegral converse below. In a test cube of side $\epsilon n$, a fraction at most $2^k w/(\epsilon n)^{m+1}$ of points can match at least $m+1$ lower faces of a common state at width $w$. At other points the potential gains at least $k-m$. A fixed positive gap above rate $m$ absorbs the discarded part for small enough $\epsilon$. At equality one must also charge inactive coordinates. We obtain this charge from an extremum over all shorter programs. The construction adapts Wang's block test [1, Theorem 6.1] to a varying budget and uses McNaughton's packing rule [5]. For one stream at error $n/3$, the linear lower bound is Wang's [1, Theorem 1.4]. It also gives the linear lower bound for two streams.
+
+Gupta, Singhal and Wu [3] pose a one-increment histogram question settled by Wang. Their alphabet differs from simultaneous binary vectors. Rao and Sinha [2] give an average-memory direct sum with a length loss. Nelson and Yu [6] and Aden-Ali et al. [7] address randomized relative error for one and several counters. Dingyu Wang [8] studies randomized multidimensional counting. Braverman, Garg and Woodruff [9] develop information cost for the coin problem. Braverman et al. [10] study multiplicative strict-stream counting and a direct sum for random majorities. Ajtai et al. [11] also use interval labels. These results do not determine the width at integer thresholds. He and Yu [4, Theorem 12] study additive tracking with a free clock, including a deterministic bit-order result for fixed dimension and error fractions at most $1/16$.
+
+\section*{2. The width law}
+
+Write $\Delta_i\ge0$ for the error on coordinate $i$. Define the integer requirement $g_i$ and the normalized sum $R$ by
+\[
+ g_i=\max\{0,n-\lfloor 2\Delta_i\rfloor\},\qquad
+ G=\sum_{i=1}^k g_i,\qquad R=G/n .
+\]
+A terminal state is valid exactly when the range of possible counts in each coordinate $i$ has diameter at most $n-g_i$. Necessity follows by comparing two inputs with the same answer. Sufficiency follows by taking midpoints separately. Let $W(n,g)$ be the minimum width and use $w$ for the width of a program under consideration. Coordinates with $g_i=0$ can be deleted, by fixing their inputs in the lower bound and ignoring them in the upper bound.
+
+\lead{Theorem 1 (errors proportional to length).} Fix $k$ and numbers $0<\alpha_i\le1$. Take $\Delta_i=(1-\alpha_i)n/2$ and put $\rho=\sum_i\alpha_i$. If $\rho=m$ is integral and $1\le m<k$, then
+\[
+ W(n,g)=\Theta( n^{k(m+1)/(k+1)} / L^{(k-m)/(k+1)} ),
+ \qquad L=1+\log n\ \text{if }m=1,\quad L=1\ \text{otherwise}.
+\]
+If $\rho$ is nonintegral then
+\[
+                         W(n,g)=\Theta(n^{\lceil\rho\rceil}).
+\]
+If $\rho=k$, all counts are exact and the answer is $(n+1)^k$.
+
+For example, at error $n/3$ the orders for $k=1,2,3,4,5,6$ are respectively
+\[
+       n,\quad n,\quad n^{3/2}/\sqrt{\log n},\quad n^2,\quad n^2,\quad n^{18/7}.
+\]
+Here and below logarithms are natural unless the base is specified. Constants in fixed-dimension statements may depend on $k$ and the fixed accuracy parameters.
+
+\lead{Theorem 2 (growing dimension).} Uniformly in $k\ge1$, $n\ge3$ and $0\le g_i\le n$,
+\[
+ R\log n-(2+\log4)k\le\log W(n,g)\le R\log n+7k+k\log(1+\log n)+\log n.
+\]
+In particular, if both $k$ and $n$ tend to infinity, error $n/3$ costs $(1/3+o(1))k\log_2 n$ bits.
+
+\subsection*{Transition at an integer}
+
+For $1\le m<k$ put $q=k-m$, $D=G-mn$, $D_+=\max\{D,0\}$ and $D_-=\max\{-D,0\}$. For $0\le x\le n$ let $L_m(x)=1$ if $m\ge2$, and set
+\[
+  L_1(x)=1+\log(n/\max\{1,x\}),\qquad S=(n^k L_m(1))^{1/(k+1)}.
+\]
+The scale $S$ balances the two costs below, since $n^k/S^q=S^{m+1}/L_m(1)$.
+
+\lead{Theorem 3 (transition).} Fix $k,m$ as above and $0<\eta\le1$. Set $c=\min\{\eta,1/(k+1)\}/64$. Suppose each $g_i\ge\eta n$ and $|D|\le cn$. Then
+\[
+ W(n,g)\asymp V,\qquad
+ V=\max\{n^k/(S+D_-)^q,\ D_+^{m+1}/L_m(D_+)\}.                   \qquad (1)
+\]
+The notation means equality up to multiplicative constants, uniform over the stated requirements including exact coordinates. Specifically $c_- V\le W\le c_+ V$ with $c_-$ in Section 3 and $c_+$ in the Appendix. The following direct tests suffice.
+\[
+                 n\ge64k/\eta,\quad S\ge16k,\quad S+1\le cn .
+\]
+For three equal errors displaced above $n/3$ by $x$, $D=-6x$ up to an error below three. If $S=o(x)$ and $x=o(n)$, the width has order $n^3/x^2$. Displacement below $n/3$ instead gives order $x^2/(1+\log(n/x))$.
+
+\lead{Proof plan.} A path indexed by one slope per coordinate controls progress. At an integer the adaptation of Wang's argument discussed in Section 1 loses its gap. The key step is to maximize the excess over rate $m$ over \emph{all shorter horizons}. The resulting extremal program cannot afford to have a low score anywhere. This forces many large labels even before the end. Charging their precision gives a harmonic sum when $m=1$. In the reverse direction a weak counter runs alongside an exact one. Its thresholds decrease in inverse proportion to elapsed time and recover the same harmonic sum.
+
+\section*{3. A lower bound for joint states}
+
+At a reachable state $v$ at time $t$, let $a_i$ be the minimum number of ones and $z_i$ the minimum number of zeros in coordinate $i$ among prefixes reaching $v$. The two minima may have different witnesses. Put $h_i=a_i+z_i$ and $H(v)=\sum_i h_i$. Then $0\le h_i\le t$ and $h_i$ is $t$ minus the diameter of the possible counts. A correct terminal state has $h_i\ge g_i$.
+
+Appending bit $b_i$ leads to minima $a_i^{+}\le a_i+b_i$ and $z_i^{+}\le z_i+1-b_i$. These inequalities hold for a joint transition by appending the entire chosen word to each witness. In particular $h_i$ can increase by at most one. Merging may decrease it by much more.
+
+\lead{Lemma 4 (path rule).} Fix a slope $p$ strictly between zero and one. At step $j$ of a reference path its point is
+\[
+                 P_p(j)=(\lfloor pj\rfloor,j-\lfloor pj\rfloor).
+\]
+For a label $(a,z)$ let $F$ be the least $j$ for which $P_p(j)$ dominates it coordinatewise. Then $F\ge h=a+z$. Call the label tight if it equals $P_p(h)$. One can choose the next bit so that $F$ increases by at most one for a tight label and cannot increase otherwise.
+
+\lead{Proof.} Both path coordinates tend to infinity. At a tight label follow the next edge of the path. Otherwise at least one coordinate is strictly smaller than the corresponding coordinate of $P_p(F)$. Increment such a coordinate. The resulting point still lies below $P_p(F)$. The inequalities for new minima finish the proof. For instance, at slope $1/2$ the label $(3,1)$ has rank $6$. Appending zero keeps it below $(3,3)$, so the rank cannot rise.
+
+Choose the $p_i$ independently, each uniformly on the $2n$ rational slopes
+\[
+                p=(n+j)/(4n),\qquad 0\le j<2n,\quad j\ \text{integral}.
+\]
+Use these fixed paths for the entire input, breaking ties deterministically. The slopes index test inputs for a lower bound. The machine itself has no random bits. Write $F_i(t)$ for the resulting ranks. For integer $s\ge1$, call coordinate $i$ active at time $t$ if it is tight and $h_i\ge s$. With $A_t$ the number active, define
+\[
+              U_t=\sum_i\max\{0,F_i(t)-s\}.
+\]
+The following two inequalities will be used together. The second one charges discrepancies even on inactive coordinates.
+\[
+ U_{t+1}-U_t\le A_t,\qquad
+ H(v_t)+\sum_i(F_i(t)-h_i)=\sum_i F_i(t)\le U_t+ks.             \qquad (2)
+\]
+For the first inequality, a tight coordinate below $s$ can rise only to $s$ or less. Although the selected state $v_t$ depends on all slopes, we will bound volumes for each fixed state before taking a union. No independence of the slopes conditional on $v_t$ is needed.
+
+\subsection*{Slope counts and the best possible excess}
+
+An interval of length $u$ contains at most $4nu+1$ grid points. For a fixed label with $0<h\le n$, tightness means $\lfloor ph\rfloor=a$ and hence has probability at most $2/h+1/(2n)\le3/h$. If $F-h\le B$ then $|a-ph|\le B+1$. Indeed, the first coordinate of $P_p(F)$ lies between $a$ and $a+F-h$, and differs from $pF$ by less than one. For $B\ge0$, counting grid points gives
+\[
+           \Pr(F-h\le B)\le \min\{1,5(B+1)/h\}.                  \qquad (3)
+\]
+
+\lead{Away from an integer.} If $G\ge(j-1+\delta)n$, $0<\delta\le1$, $1\le j\le k$, $n\ge4k/\delta$, put $s=\lfloor\delta n/(2k)\rfloor\ge\delta n/(4k)$. By (2), $\sum_{t<n} A_t\ge(j-1+\delta/2)n$. Thus $A_t\ge j$ on at least a fraction $\delta/(2k)$ of steps. At a fixed time the probability is at most $2^k w(3/s)^j$, by a union over states and subsets. Averaging gives
+\[
+       w\ge b_j(\delta)n^j,\qquad b_j(\delta)=
+             \frac{\delta}{2k\,2^k}(\frac{\delta}{12k})^j .
+\]
+
+\lead{What fails at equality.} At $G=mn$ this can force only $m$ active coordinates. To find the cost of retaining the others, define for fixed $n,w,k,m$
+\[
+ B=\max_{0\le T\le n,\ P}\ \{\min_v H_P(v)-mT\}.                 \qquad (4)
+\]
+Here $P$ ranges over programs of width at most $w$ on $T$ steps, and $v$ over reachable last states. There is no accuracy condition. The values are bounded integers and $T=0$ allows zero, so the maximum exists.
+
+\lead{Lemma 5 (prefix restriction).} If $H\ge M$ at every terminal state of a program of length $T\le n$, every reachable state $v$ at time $t$ satisfies
+\[
+                        H(v)\ge M-m(T-t)-B.                    \qquad (5)
+\]
+In particular a program attaining (4) has $H(v)\ge mt$ everywhere.
+
+\lead{Proof.} Start a fresh program at $v$ using the remaining transitions. By (4) some terminal has suffix score at most $m(T-t)+B$. For each minimum concatenate a prefix witnessing it at $v$ with a suffix witnessing it at this terminal. Other paths to that terminal can only lower the minima. Thus $M\le H(v)+m(T-t)+B$. For an extremizer substitute $M=mT+B$. The unknown $B$ cancels.
+
+\subsection*{The cost of exceeding an integer rate}
+
+\lead{Lemma 6 (stopped trajectories).} Suppose $H(v_t)\ge mt-Y$ at every reachable state of a length $T\le n$ program, $1\le m<k$. Take an integer $8k\le X\le kn$ with $0\le Y\le2X$. Set $s=\lfloor X/(4k)\rfloor$ and define
+\[
+          \tau=\min\{0\le t\le T: U_t-mt\ge X/2\},
+                 \qquad\min\emptyset=\infty .
+\]
+A step before stopping means $0\le t<T$ and $t<\tau$. With $C=20k\,2^k(24k)^{m+1}(40k)^m$,
+\[
+             \Pr(\tau\le T)\le C w L_m(\min\{X,n\})/X^{m+1}.    \qquad (6)
+\]
+
+\lead{Proof.} Before stopping, (2) gives $\sum_i(F_i-h_i)\le X/2+ks+Y\le3X$. If $t\ge4X$, at least $m$ coordinates are large, meaning $h_i\ge t/(2k)$. Otherwise $H<(m-1)t+(k-m+1)t/(2k)\le mt-t/2$, contradicting the hypothesis.
+
+Fix the state and specify $m+1$ active coordinates. Each costs at most $24k/X$ in probability, since $s\ge X/(8k)$. For $t\ge4X$ take the first $m$ large coordinates in index order at that state. Each gives a further factor $40kX/t$. For overlap with the specified set the \emph{combined} bound follows from $3/h_i\le6k/t$. Outside that set use (3) with $3X$. Each restriction now concerns a separate slope at a fixed state. We bound a superset of the event on the original grid. For example, if exactly $j$ specified coordinates are also large, the powers of $t$ and $X$ are
+\[
+      t^{-j}X^{-(m+1-j)}(X/t)^{m-j}=X^{-1}t^{-m}.
+\]
+This remains true for disjoint sets. Conditioning on arrival or survival could destroy the product structure and is unnecessary.
+
+Thus $\Pr(t<\tau,A_t\ge m+1)$ is at most
+\[
+ 2^k w(24k/X)^{m+1}(40k)^m f(t),
+ \quad f(t)=\min\{1,(4X/\max\{1,t\})^m\}.
+\]
+Summing $f(t)$ gives at most $10X L_m(\min\{X,n\})$. The first $4X+1$ terms cost at most one each. If $n>4X$ the rest cost at most $4X\log(n/(4X))$ for $m=1$ or $4X/(m-1)$ for $m>1$, by integration.
+
+The increase in $U_t-mt$ is at most $k-m$ and is positive only when $A_t\ge m+1$. A crossing therefore needs at least $X/(2(k-m))$ such steps before stopping, including the step into the crossing. Compare this count times the crossing probability with the expected number of these steps to get (6).
+
+\subsection*{Information retained near the end}
+
+\lead{Corollary 7.} For $B$ in (4), with $C$ from Lemma 6,
+\[
+                         B^{m+1}\le Cw L_m(\min\{B,n\}).         \qquad (7)
+\]
+This is immediate for $B<8k$. Otherwise $B\le(k-m)n$. Apply Lemma 6 with $X=B$, $Y=0$ to an extremizer. Lemma 5 gives its prefix condition and $U_T-mT\ge B-ks\ge3B/4$ makes the crossing certain.
+
+\lead{Proof of the lower half of (1).} Since $D_+\le B$ and $L_m$ is nonincreasing, (7) gives the second term with multiplier $1/C$. For the first we may assume $w\le n^k/S^q$. Then (7) gives $B\le C^{1/(m+1)}S$. By Lemma 5 we may take $Y=D_-+C^{1/(m+1)}S$. Set
+\[
+         K=1+\lceil(2C)^{1/(m+1)}\rceil,\qquad
+         X=\lceil K(S+D_-)\rceil\le2K(S+D_-).
+\]
+If $X>\eta n/32$, then $S+D_->\eta n/(64K)$. By the nonintegral bound above with $j=m$, $\delta=1/2$ we have $w\ge b_m(1/2)n^m$, which suffices. Otherwise Lemma 6 applies and gives stopping probability at most $C/K^{m+1}\le1/2$.
+
+Take $r_0=\lfloor\eta n/2\rfloor$. On each trajectory that never stops,
+\[
+ \sum_{t=n-r_0}^{n-1} A_t\ge U_n-U_{n-r_0}
+       \ge mr_0-D_--ks-X/2\ge(m-1/2)r_0.
+\]
+The last loss is at most $2X\le r_0/2$. At least $r_0/(2k)$ steps have $A_t\ge m$. Hence at some fixed late time the joint event of no stop and $A_t\ge m$ has probability at least $1/(4k)$. Every $h_i\ge g_i-(n-t)\ge\eta n/2$ there. For each fixed state, charge $6/(\eta n)$ for each of $m$ specified active coordinates and $40X/(\eta n)$ for each other coordinate by (3). Therefore
+\[
+                1/(4k)\le 2^k w(6/(\eta n))^m(40X/(\eta n))^q . \qquad (8)
+\]
+Combining the cases proves (1) from below with
+\[
+ c_-=\min\{1/C,\ b_m(1/2)(\eta/(64K))^q,\,
+                 (\eta/6)^m(\eta/(80K))^q/(4k\,2^k)\}.
+\]
+
+\lead{Three streams.} At $m=1$, $k=3$, $D=0$, (7) limits the discrepancy scale to a constant times $S=(n^3(1+\log n))^{1/4}$ at the proposed width. One late state with a specified active coordinate covers at most a constant times $S^2/n^3$ of the slopes. The reciprocal is $n^{3/2}/\sqrt{1+\log n}$. Both inactive coordinates matter to that calculation.
+
+\section*{4. Time sharing and rounded counts}
+
+We describe programs by a deterministic schedule. The transition table can implement the schedule without storing a time index. A contribution with integer gain $0\le a\le P$ on $P$ positions is an integer $0\le v\le P$ such that the true count on these positions belongs to $[v,v+P-a]$. Contributions on disjoint positions add, including the gain-zero contribution $v=0$ from ignored positions. An exact count has gain $P$. Rounding a stored lower endpoint down to a multiple of $r$ loses at most $r-1$ units of gain. We always take $r$ to be a positive integer. With final gain at least $g_i$, return $v_i+(n-g_i)/2$.
+
+\lead{Lemma 8 (scheduling).} Suppose a prefix of length $P$ has already produced lower endpoints with gains $a_i$. Set $N=n-P>0$. With $1\le m\le k$ simultaneous counters, sufficient suffix lengths are
+\[
+                         b_i=\max\{0,g_i+3r-a_i\} .
+\]
+We can instead designate a coordinate for exact counting throughout, provided it was exact on the prefix, and then set $b_i=N$. If $0\le b_i\le N$ and $\sum_i b_i\le mN$, the suffix can be processed with at most
+\[
+                   (n+1)^m(\lfloor n/r\rfloor+1)^{k-m}          \qquad (9)
+\]
+states per layer, including the representation just after the prefix is compressed.
+
+\lead{Proof.} Use the wrap-around schedule of McNaughton [5]. Give each designated coordinate its own row of length $N$. Pack the remaining lengths consecutively into the other rows, cutting at row boundaries. A split job starting at column $u$ has a tail in $[u,N)$ and a head in $[0,v)$ with $v\le u$, since its length is at most $N$. Thus no coordinate needs to count twice in one round. Process both pieces in time order.
+
+For each ordinary coordinate round down at the prefix boundary and after each of its at most two pieces. In a piece, initialize its running sum with the retained lower endpoint, adding the current bit exactly. The three roundings cost less than $3r$ in total. A designated coordinate stays exact. At any time at most $m$ lower endpoints need arbitrary integer values in $[0,n]$. All others are multiples of $r$. Their identities are determined by the schedule. This proves (9), also when fewer than $m$ counters are in use. Compression at a boundary is part of the preceding transition.
+
+\lead{Nonintegral upper bound.} Take $m=\lceil\rho\rceil$, $P=0$, $a_i=0$, and $r=\lfloor(m-\rho)n/(8k)\rfloor$. Designate every coordinate with $g_i+3r>n$ for exact counting. For $n\ge16k/(m-\rho)$, $G\le\rho n+k$ gives $G+3kr\le mn$, and (9) is at most $2^m(17k/(m-\rho))^{k-m}n^m$. Section 3 with $j=m$, $\delta=\rho-m+1$ supplies the converse. For exact counts, every possible vector is a distinct answer and the full product of exact counters suffices.
+
+\par\begingroup\footnotesize
+\def\cell#1#2{\hbox to #1pt{\vrule height13pt depth6pt\hfil#2\hfil}}
+\centerline{\vbox{\hrule
+\hbox{\cell{230}{A, positions 1 to 10}\cell{138}{B, positions 11 to 16}\vrule}\hrule
+\hbox{\cell{69}{B, 1 to 3}\cell{184}{C, positions 4 to 11}\cell{115}{D, 12 to 16}\vrule}\hrule}}
+\endgroup\par
+\lead{Figure 1.} McNaughton's allocation for two rows and 16 positions, with lengths $10,9,8,5$. Read both rows from left to right at the same speed. Row order places the six-position part of B first on paper. Its three-position part is processed first in time.
+
+At position three, B stops and its contribution is rounded. At position four, C starts. At position eleven, B resumes with its rounded endpoint, while C finishes. No flag in the state has to indicate which job is active. The time index alone determines this. When two pieces of a split job meet at a common boundary the machine can perform both representation changes in one transition.
+
+\subsection*{A surplus from decreasing thresholds}
+
+Counting $m+1$ streams for $T$ positions gives $T$ surplus gain at width $(T+1)^{m+1}$. For $m=1$ we need to save a logarithm. We count one coordinate exactly and run a second test whose thresholds decrease as the elapsed block index grows.
+
+\lead{Lemma 9 (two simultaneous tasks).} On $P=2TJ$ positions, for positive integers $T,J$, one coordinate can be counted exactly and a second given gain $T$ at width
+\[
+                  5P+3T^2/H_J,\qquad H_J=\sum_{j=1}^J 1/j .
+\]
+
+\lead{Proof.} Divide the positions into $J$ blocks of length $2T$. In block $j$ ask whether the second count reaches $d_j=\lceil T/(j H_J)\rceil$. If all tests pass there are at least $\sum_j d_j\ge T$ ones. If any fails, that block alone has at least $2T-d_j+1\ge T$ zeros. The lower endpoint is $T$ after success and zero after failure, in both cases with diameter at most $P-T$.
+
+The test uses a failure state and a counter capped at $d_j$. During block $j$ the joint width is at most $(2Tj+1)(d_j+2)\le 3T^2/H_J+9Tj\le5P+3T^2/H_J$. On success the last transition of a block resets the test before the next block. A failure persists. This proves the claim.
+
+\lead{Why a harmonic sum occurs.} The exact count costs order $Tj$ states late in block $j$. If the product budget is $w$, the available threshold is of order $w/(Tj)$. Summing these thresholds gives order $(w/T)H_J$. Requiring this sum to reach $T$ leads to the same harmonic sum as the stopped trajectory estimate for $m=1$.
+
+\subsection*{A concrete three-counter switch}
+
+Take $n=90$, target error $30$ and $T=6$, $J=2$. Count the first stream on the first $24$ rounds and test the second with thresholds $4,2$. The gains so far are $24,6,0$. Allocate the remaining $66$ rounds consecutively in lengths $8,26,32$ to streams one, two and three. Round the first endpoint down to an even integer at the switch. The second endpoint is already even. Round down to an even integer after each completed suffix count. Each coordinate has gross gain $32$ and loses at most two, as required.
+
+\par\begingroup\footnotesize
+\def\slot#1#2{\hbox to #1pt{\vrule height10pt depth4pt\hfil#2\hfil}}
+\centerline{\vbox{\hrule\hbox{\slot{96}{A, 24 rounds}\slot{32}{A, 8}\slot{104}{B, 26 rounds}\slot{128}{C, 32 rounds}\vrule}\hrule
+\hbox{\slot{48}{B test 4}\slot{48}{B test 2}\slot{264}{Only the upper row counts new bits}\vrule}\hrule}}
+\endgroup\par
+The initial tests use at most $100$ joint states. Only one counter runs during the suffix, with all earlier answers retained. After the first suffix interval there are at most $17$ stored values for the first count. The same bound holds for the second count after its interval. The last interval therefore needs at most $17^2\cdot33=9537$ states, compared with $91^3$ for exact counting throughout.
+
+\subsection*{Matching the transition}
+
+If $D_-\ge S$, take $P=0$ and $r=\lfloor D_-/(8k)\rfloor$. Designate the coordinates with $g_i+3r>n$ for exact counting. The required total length is at most $G+3kr\le mn$. Since $r\ge D_-/(16k)$, (9) is at most $2^m(34k)^q V$.
+
+Otherwise take
+\[
+       T=\lceil2(S+D_+)\rceil,\qquad r=\lfloor T/(8k)\rfloor,
+                      \qquad u=\max\{S,D_+\}.
+\]
+The tests in Section 2 give $2u\le T\le5u$, $T\le4cn$ and $r\ge T/(16k)$. Order the coordinates by decreasing $g_i$.
+
+\lead{Initial phase for $m\ge2$.} Set $P=T$. Count the first $m+1$ streams exactly, giving $a_i=T$ on these and zero elsewhere. The peak is at most $(T+1)^{m+1}$. Each remaining coordinate satisfies
+\[
+            g_i\le G/(m+1)\le(m+c)n/(m+1)\le n-P-3r .
+\]
+Indeed $P+3r\le2T\le n/(8(k+1))$ and $1-c\ge1/2$.
+
+\lead{Initial phase for $m=1$.} Take $J=\lfloor\eta n/(8T)\rfloor\ge2$ and $P=2TJ$. Apply Lemma 9 to the first two streams. The gains are $P,T,0,\ldots,0$. Since $P\le\eta n/4$ and $g_i\le(1+c-\eta)n$ for all $i$, we have $g_i+3r\le n-P$.
+
+\lead{Finishing the schedule.} In both cases $\sum a_i=mP+T$. Designate for exact counting the coordinates with $g_i+3r>n$. These were exact on the prefix. For every ordinary coordinate $g_i\ge\eta n\ge P\ge a_i$ ensures nonnegativity. The bounds above give $b_i\le n-P$ for coordinates missed or tested in the prefix, and for exact prefix counts this follows from $g_i+3r\le n$. Designation can only decrease the length. Thus
+\[
+         \sum_i b_i\le G+3kr-mP-T\le m(n-P)
+\]
+because $D+3kr\le T/2+3T/8\le T$. This also proves that no more than $m$ coordinates need designation. Lemma 8 gives width at most $2^m(17k)^q n^k/T^q\le2^m(17k)^q V$ on the suffix.
+
+The prefix costs match as well. For $m=1$ the sum $H_J$ absorbs the logarithm, and for $m\ge2$ the extra exact counter suffices. The Appendix verifies the constants and completes Theorems 1 and 3.
+
+\section*{5. The leading term in bits}
+
+The same slope rule gives a useful inequality without constants depending on $k$. Replace the truncated potential in (2) by
+\[
+                         V_t=\sum_i\log(F_i(t)!).
+\]
+An increase in coordinate $i$ is at most $\log(h_i+1)$ and requires tightness. For a state $v$ define $Z_v$ to be the product of $h_i+1$ over its tight coordinates. This is a random variable on the original slope cube, evaluated using the fixed labels of $v$. For each coordinate the expected factor is at most $1+h_i(3/h_i)=4$ if $h_i>0$, and equals one otherwise. Independence gives $\mathop{\text{E}} Z_v\le4^k$.
+
+Let $w_t$ count the reachable states at time $t$. The trajectory selects a state as a function of the slopes, so we bound $V_{t+1}-V_t$ by $\log\sum_v Z_v$. Concavity of the logarithm gives the finite inequality
+\[
+                 \sum_i\log(g_i!)\le\sum_{t=0}^{n-1}\log w_t + nk\log 4.  \qquad (10)
+\]
+Indeed $V_0=0$ and $F_i(n)\ge g_i$ on every trajectory. Since $\log(j!)\ge j\log j-j$ for positive $j$ and $x\log x\ge-1$ on $[0,1]$ with the continuous convention at zero, (10) gives $\log w\ge R\log n-(2+\log 4)k$.
+
+For the reverse inequality take $r=\lceil n/\log n\rceil$, designate every coordinate with $g_i+3r>n$ for exact counting and use the schedule of Section 4 with no prefix. The number of simultaneous counters needed is at most
+\[
+                  m=\min\{k,\lceil R+3kr/n\rceil\}.
+\]
+Using (9), the natural logarithm of the width is at most
+\[
+               m\log(n+1)+(k-m)\log(1+\log n).
+\]
+Since $m\le R+6k/\log n+1$, $\log(n+1)\le \log n+1$ and $m\le k$, this proves Theorem 2. At error $n/3$ the gain is $\lceil n/3\rceil$ per coordinate. Consequently the uniform bit bound excludes $(cn)^k$ even if both parameters must diverge. The order in bits agrees with [1].
+
+\ifdefined\CoreOnly\else
+\newpage
+\input further.tex
+\fi
+
+\section*{Limits and verification}
+
+The bounds concern worst-case deterministic machines with free time and joint letters. They do not cover random failure, a charged clock or streams updating only one named item per round. The fixed-dimensional transition assumes that all nontrivial gain fractions are bounded away from zero.
+\ifdefined\CoreOnly\else
+Our two estimates for growing dimension can leave an uncertainty of order $\log n$ near $k$ of order $\log n/\log\log n$. Theorem 10's second terms require the stated growth regime. We do not determine fixed-dimensional tracking at interior integer thresholds or the precise width for a fixed even number of strict counters.
+\fi
+
+The accompanying code independently computes the two-stream minima for lengths one through nine and checks the certificates on all 349,524 words. Larger tests use integer and rational substitutes for logarithmic scales. They test the schedules, not the asymptotics. Lean verifies parts of the argument, including the two-stream program, rank rule, finite product counting and rounding. No main theorem has been formalized end to end. The supplement specifies the boundary.
+
+\section*{Appendix. Constants for Theorems 1 and 3}
+
+A sufficient integer threshold is $\lceil(2/c)^{2(k+1)}\rceil$, using $1+\log n\le\sqrt n$ for $n\ge16$. These conservative choices can require very large horizons. For three streams at error $n/3$ the closed-form threshold is $512^8=2^{72}$. It is sufficient only. The direct tests above often apply much earlier. The finite computations in the supplement use direct feasibility tests.
+
+For a noninteger $\rho$ in Theorem 1 the bounds in Sections 3 and 4 both hold for $n\ge16k/\min\{\lceil\rho\rceil-\rho,\rho-\lfloor\rho\rfloor\}$. For Theorem 1 at an integer, $g_i=\lceil\alpha_i n\rceil$ gives $0\le D<k$. Taking $\eta=\min_i\alpha_i$ makes $V=n^k/S^q$ under these thresholds. 
+
+It remains to bound the initial phase in Section 4. The basic comparison is
+\[
+   \frac{u^{m+1}}{L_m(u)}\le 2^{q+1}(k+1)V,\qquad n\le V .
+\]
+If $u=D_+$ the first comparison follows from the second term of (1). If $u=S$, we have $S+D_-\le2S$ in this branch. Also $L_m(S)\ge L_m(1)/(2(k+1))$ by $\log y\le y/2$ for $y\ge1$. Finally $S+D_-\le n$.
+
+For $m=1$, $J\ge\eta n/(16T)$ and $H_J\ge\max\{1,\log J\}$ give $L_1(T)\le(2+\log(16/\eta))H_J$. Moreover $L_1(u)\le(1+\log5)L_1(T)$. Insert these into Lemma 9. For $m\ge2$ use $T+1\le6u$. One multiplier covering both phases and both choices of $D_-$ is
+\[
+ c_+=2^m(34k)^q+5+2^{q+1}(k+1)
+    [6^{m+1}+75(2+\log(16/\eta))(1+\log5)] .
+\]
+This proves (1), including the constants, and finishes Theorems 1 and 3.
+
+\newpage
+\section*{References}
+
+\refentry{1}{Yichuan Wang. Tight streaming lower bounds for deterministic approximate counting. \emph{SODA}, 2076–2094, 2025. DOI 10.1137/1.9781611978322.66. Numbers refer to the full version, arXiv:2406.12149v1. A journal version, \emph{ACM Transactions on Algorithms}, 2026, DOI 10.1145/3821634, was not compared.}
+\refentry{2}{Anup Rao and Makrand Sinha. A direct-sum theorem for read-once branching programs. \emph{APPROX/RANDOM}, LIPIcs 60, article 44, 2016.}
+\refentry{3}{Meghal Gupta, Mihir Singhal and Hongxun Wu. Optimal quantile estimation beyond the comparison model. \emph{FOCS}, 2024. See arXiv:2404.03847, Conjecture 1.3.}
+\refentry{4}{Jun He and Deying Yu. Finite-horizon observability and streaming complexity of softmax attention. arXiv:2612.10650, 2026.}
+\refentry{5}{Robert McNaughton. Scheduling with deadlines and loss functions. \emph{Management Science} 6(1), 1–12, 1959.}
+\refentry{6}{Jelani Nelson and Huacheng Yu. Optimal bounds for approximate counting. \emph{PODS}, 2022. arXiv:2010.02116.}
+\refentry{7}{Ishaq Aden-Ali, Yanjun Han, Jelani Nelson and Huacheng Yu. On the amortized complexity of approximate counting. \emph{APPROX/RANDOM}, LIPIcs 317, article 33, 2024.}
+\refentry{8}{Dingyu Wang. Multi-dimensional approximate counting. \emph{SOSA}, 2025. arXiv:2411.03071.}
+\refentry{9}{Mark Braverman, Sumegha Garg and David P. Woodruff. The coin problem with applications to data streams. \emph{FOCS}, 2020.}
+\refentry{10}{Mark Braverman, Sumegha Garg, Qian Li, Shuo Wang, David P. Woodruff and Jiapeng Zhang. A new information complexity measure for multi-pass streaming with applications. arXiv:2403.20283, 2024.}
+\refentry{11}{Miklos Ajtai, Vladimir Braverman, T. S. Jayram, Sandeep Silwal, Alec Sun, David P. Woodruff and Samson Zhou. The white-box adversarial data stream model. arXiv:2204.09136, 2022.}
+
+\end{document}

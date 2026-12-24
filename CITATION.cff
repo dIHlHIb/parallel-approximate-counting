@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript when using these results and cite this software when using the computations."
+title: "Critical widths for parallel approximate counting"
+type: software
+authors:
+  - name: "dIHlHIb"
+license: MIT
+version: "1.0.0"
+keywords:
+  - "deterministic streaming"
+  - "approximate counting"
+  - "branching programs"
+preferred-citation:
+  type: unpublished
+  title: "Critical widths for parallel approximate counting"
+  authors:
+    - name: "dIHlHIb"
+  year: 2026
+  license: CC-BY-4.0
+  notes: "Research manuscript dated 24 December 2026."

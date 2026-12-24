@@ -1,0 +1,308 @@
+\section*{Part II. Dimension, tracking and deletions}
+
+\section*{6. Two second terms}
+
+Fix $0<\alpha<1$. Let $W_E$ require error $(1-\alpha)n/2$ at the end and $W_A$ require error $(1-\alpha)t/2$ at every time $t$. The decoder may depend on time but cannot read previous outputs. A \emph{fixed} tolerance at every prefix gives exactly terminal width for that tolerance. Indeed, two prefixes at one state remain together on any common continuation, preserving their count difference. Midpoints at the earlier state therefore work. The difference below comes from scaling the error with elapsed time.
+
+He and Yu [4, Theorem 12] give the deterministic bit order in a fixed-dimensional tracking regime. Here we compare the next coefficients for growing dimension, for every fixed common error fraction.
+
+\lead{Theorem 10.} Put $\lambda=\log n$, $\ell=\log\lambda$, $b=1+\ell$, $J=\lceil1/\alpha\rceil-1$ and $\delta=1-J\alpha$, so $0<\delta\le\alpha$. Define
+\[
+       B_E=\alpha\sum_{j=1}^{J}(1-j\alpha),\qquad B_A=2(1-\alpha).
+\]
+For $i=E,A$ let $Q_i=k(\alpha\lambda+B_i\ell)$. If
+\[
+ \lambda\ge\max\{e^{10},16/\delta,6/(1-\alpha)\},\quad
+             J\ell/\lambda\le\delta/2,\qquad n\ge 2J/\delta ,
+\]
+then for every $k\ge1$,
+\[
+  Q_i-k(200/\delta+8\log b)\le\log W_i\le Q_i+50k/\delta+(J+2)\lambda .
+                                                                  \qquad (11)
+\]
+Thus if $n\to\infty$ and $k\ell/\lambda\to\infty$, the second term is $B_i k\log\log n$ with relative error tending to zero. At $\alpha=1/3$ the coefficients are $1/3$ and $4/3$. Tracking then costs an extra $(1+o(1))k\log_2\log n$ bits. When $k\ell$ is of order $\lambda$ or smaller, (11) need not identify the second term.
+
+\lead{Where the terms come from.} Each counter must make progress on a fraction $\alpha$ of the steps. A terminal algorithm can delay starting some counters. The sum in $B_E$ measures the least amount of time already acquired information has to wait. Tracking forces every counter to start early. Moreover the allowed loss has to cover repeated intervals, doubling the leading precision cost of an idle coordinate.
+
+We use continuous uniform slopes on intervals of length at least $1/16$ in $(0,1)$ in Sections 6 to 8. For fixed labels with $h>0$, the same intervals as in Section 3 give tight probability at most $16/h$ and $\Pr(F-h\le x)\le32(x+1)/h$ for $x\ge0$.
+
+\subsection*{Charging progress and precision together}
+
+A segment can start at an arbitrary state with labels $(a^0,z^0)$ in one coordinate. Apply the path rule to
+\[
+  (a',z')=((a-a^0)_+,(z-z^0)_+),\qquad h'=a'+z',\qquad
+  D=F-(h-h^0).
+\]
+Here $x_+=\max\{x,0\}$ and $h^0=a^0+z^0$. In Sections 6 to 8 $D$ denotes this discrepancy. The positive parts satisfy the same step inequalities as the original labels, start at zero, and have $h'\le F$. Thus $D\ge F-h'\ge0$. With local slope $u$ we have
+\[
+             |a-a^0-u(h-h^0)|\le D+1 .                           \qquad (12)
+\]
+Indeed the path point dominates the two signed differences and the sum of its two nonnegative gaps is $D$. Taking the floor costs less than one.
+
+\lead{Lemma 11 (one step).} Fix the history up to the start of a segment. Suppose its slopes are conditionally independent uniforms as in Section 6. For a candidate state at time $t$ and a scale $d\ge1$, use the tightness indicator $I$ in the factor
+\[
+   Z=1+h'I_{\text{tight}}+
+                 \frac{h'/d}{(1+D/d)^2}.
+\]
+The conditional expectation of the product over coordinates is at most $512^k$. In fact the tight term has expectation at most 16. For $D\le d$ the last term costs at most 64 in expectation, since $F-h'\le D$ and $(h'/d)\cdot32(d+1)/h'\le64$ for $h'>0$. On $2^{j-1}d<D\le2^jd$, $j\ge1$, it costs at most $256/2^j$, by the continuous estimate. These bounds also hold when $h'=0$.
+
+On an actual step raising the rank from $r$ to $r+1$, $\log Z\ge\log(r+1)$. On any other step, including a step we elect not to charge for progress,
+\[
+       \log Z\ge\log(1+F/d)-2\log(1+D/d).                        \qquad (13)
+\]
+Multiply $Z$ by $(1+D/d)^2$ and use $F\le h'+D$.
+
+At each layer the product for the selected state is bounded by the sum of products over all states. Jensen's inequality therefore bounds its expected logarithm by $C+k\log512$, where $C=\log w$. This works even if we decide later which steps to charge. The expectation is never taken under a condition that selects the current state.
+
+\section*{7. Terminal estimation}
+
+Take one segment, $g=\lceil\alpha n\rceil$, $d=nb/\lambda$ and $C\le Q_E$ since otherwise the lower bound is immediate. For each coordinate mark its last upcrossing of $r$ to $r+1$ for each $0\le r<g$. They exist in this order since $F_n\ge g$ and upsteps have size one. Let $r_i(t)$ count marks before step $t$ (the step from $t$ to $t+1$). Then $F_i(t)\ge r_i(t)$. Set $R_t=\sum_i r_i(t)$.
+
+We use the estimates
+\[
+ \text{E}R_t\ge\alpha kt-6kd,\qquad
+ \text{E}\sum_i D_i(t)\le 10kd.                                  \qquad (14)
+\]
+Use only the tight factors $1+h'I_{\text{tight}}$, of mean at most 17. The remaining marks earn at least $(kg-R_t)\lambda-kn$ since $\sum_{j=1}^n\log(n/j)\le n$. Their expected earnings are at most $(n-t)(C+k\log17)$. As $B_E\le1$ this proves the first inequality.
+
+For the second, $\log(x!)\ge x\lambda-n$ for any integer $x\ge0$. Up to $t$ the same factors give $\lambda\,\text{E}\sum F_i(t)\le t(C+k\log17)+kn$. Apply this argument afresh to the suffix from any state at $t$. Some suffix terminal has total score at most $((n-t)(C+k\log17)+kn)/\lambda$. By Lemma 5's concatenation argument subtract this bound from $kg$ to lower bound $H_t$. This gives (14).
+
+\lead{A waiting-time inequality.} Let $u=\lceil\alpha n/b\rceil<g$, $c=g-u$ and count pairs with $r_i(t)\ge u$ by
+\[
+             P(T)=\sum_{0\le t<T}\sum_i I_{\{r_i(t)\ge u\}} .
+\]
+After the first $u$ marks a coordinate has at most $c$ marks left. If it reached $u$ at time $s$, it can have at most $\min\{c,(T-s)_+\}$ further marks before $T$. Summing these lengths gives
+\[
+          R_T\le ku+P(T)-P((T-c)_+).
+\]
+Iterate from $T=n$ for $J+1$ terms and take expectations. As $c\le\alpha n$,
+\[
+   \text{E}P(n)\ge kn(\alpha+B_E)-(J+1)k(u+6d).
+\]
+This inequality makes no assumption that a stream is processed in consecutive pieces.
+
+\subsection*{Pricing the waiting time}
+
+Of the pairs counted by $P(n)$, exactly $kc$ are marked. Every other pair has $F\ge u$ and by (13) earns at least
+\[
+               \log(1+u/d)-2D/d .
+\]
+The total expected discrepancy charge is at most $20kn$ by (14). All marks together earn $k\log(g!)\ge kg\lambda-kn$. Comparing with the expectation bound of Lemma 11 and using $c\le\alpha n$ gives
+\[
+ C+k\log512\ge k\alpha\lambda-21k+
+   k[B_E-(J+1)(u+6d)/n]\log(1+u/d).
+\]
+Now $\ell-2\log b+\log\alpha\le\log(1+u/d)\le b$ and $b(u+6d)/n\le3$. With $J+1\le2/\alpha$ this implies the lower bound of (11) for $W_E$.
+
+\subsection*{Balancing the groups}
+
+Put $z=\ell/\lambda$, $B=B_E$, $g=\lceil\alpha n\rceil$, $f=n-Jg$, $r=\lceil n/\lambda\rceil$. Then $4r\le\delta n/2\le f\le g$. For $1\le j\le J$ form a group of size
+\[
+         N_j=\lfloor k c_j\rfloor,\qquad
+         c_j=\alpha+(B-(j-1)\alpha)z .
+\]
+The remaining $N_*=k-\sum_j N_j$ coordinates form the last group. These groups fit since $c_j\ge\alpha-z>0$ and $\sum c_j\le J\alpha+Jz\le1-\delta/2$.
+
+Give the first $J-1$ groups consecutive phases of length $g$ each, and group $J$ a phase of length $f$. This leaves exactly $g$ final positions. In each phase count every member of its group. The last group runs throughout the final $g$ positions. The following additional intervals use separate rows.
+
+\lead{Extra positions.} In the first $f$ positions allocate $4r$ steps per member of the last group by the wrap-around rule. These are the only early counts of that group. In the final $g$ positions pack the following job lengths on rows alongside the last group.
+\[
+       4r\quad(j<J),\qquad g-f+4r\quad(j=J).
+\]
+All lengths fit. Each coordinate obtains $g+4r$ positions in at most three pieces. Round down to a multiple of $r$ after each piece. Gains are at least $g$. In particular a last-group member waiting after its short job has at most five possible lower endpoints.
+
+\lead{Early width.} During phase $j$, counting uses at most $N_j+16k/(\delta\lambda)+1$ rows since $\lceil4rN_*/f\rceil$ extra rows suffice. Earlier groups have at most $1+\lambda$ possible levels per coordinate. Using $\log(n+1)\le\lambda+1$, the log width is at most
+\[
+  N_j\lambda+\ell\sum_{i<j}N_i +16k/\delta+\lambda+4k .
+\]
+The first two terms sum to at most $Q_E+kJz\ell\le Q_E+kJ$. The shift in the $c_j$ cancels the leading retention cost of all earlier groups.
+
+\subsection*{The final phase}
+
+The number of simultaneous rows needed in the last phase is at most
+\[
+     k-\sum_{j<J}N_j-(f/g)N_J+4rk/g+1.
+\]
+Indeed, group $J$ has already supplied a fraction $f/g$ of its main work and the earlier groups have supplied all of theirs. The extra $4r$ per coordinate is an upper bound on the remaining rounding allowance, including for members of the last group.
+
+The cancellation governing this expression is
+\[
+ 1-\sum_{j<J}c_j-(\delta/\alpha)c_J
+       = \alpha+[B-(1-\alpha)]z .
+\]
+For the constant part use $(J-1)\alpha+\delta=1-\alpha$. For the coefficient of $z$ substitute $B=\alpha J-\alpha^2 J(J+1)/2$. This identity is the reason to adjust group sizes instead of simply equalizing the number of streams in the main phases.
+
+Now $0\le\delta/\alpha-f/g=1/\alpha-n/g\le1/(\alpha^2 n)$. Thus the active count is at most
+\[
+        k[\alpha+(B-1+\alpha)z]+J+1+
+                    k/(\alpha^2 n)+8k/(\alpha\lambda).
+\]
+If there are $a$ active endpoints, the log width is at most $a(\lambda-\ell)+k\ell+k$. Substitute the displayed upper bound. The first term in brackets together with $k\ell$ contributes at most $Q_E+kz\ell$. Using $z\ell\le1$ and $\lambda\le\alpha^2 n$ proves (11) for terminal estimation.
+
+\lead{Example at error $n/3$.} To within integer rounding, the first group has size $k(1+z)/3$, the second $k/3$, and the last $k(1-z)/3$. In the last phase about $2k/3$ completed answers each cost $\log\log n$ in natural units. Reducing the number of active counters by $kz/3$ saves about half that cost. The inverse calculation in the waiting-time inequality is valid for joint states with no designated fields for active or waiting values.
+
+\section*{8. Tracking at every time}
+
+Assume $C\le k(\alpha\lambda+2\ell)$, which suffices for the lower bound. Set
+\[
+             L=nb^3/\lambda,\qquad d=Lb/\lambda,\qquad A=Lb .
+\]
+In the stated range $1\le d\le L\le A\le n$ and $\log L\ge\lambda/2$. Cut after each step independently with probability $1/L$, and always cut at $n$. At a cut retain the actual state and restart the ranks at zero. Random cuts let us bound the discrepancy inside a segment from the total discrepancy at its endpoints.
+
+First choose independent global slopes $p_i$ uniformly on $[3/8,5/8]$. At the start of every segment, for each coordinate let $e^0=a^0-p_i h^0$. If $e^0\ge0$, choose its local slope $u$ uniformly on $[p_i-1/8,p_i-1/16]$. Otherwise choose it on $[p_i+1/16,p_i+1/8]$. Use independent fresh randomness given the past and the global slopes. Follow the local path rule without looking at future cuts. This keeps the labels close to the global lines, yet retains a full interval of uncertainty at each restart.
+
+\lead{Total discrepancy.} For a prefix ending at $t$, close its last segment there. Write $J_t$ for the number of resulting nonempty segments, $M_t$ for the sum of their final ranks over all coordinates, and $E_t$ for the sum of the discrepancies at those endpoints. Telescoping gives $M_t=H_t+E_t$ where $H_t=H(v_t)$. Each segment with final rank $x$ earns at least $\log(x!)\ge x\log L-L$ from tight steps. This follows by taking the last upcrossing of each level below $x$. Conditional averaging as in Section 7 and $\text{E}J_t\le1+t/L$ give
+\[
+ (\log L)\,\text{E} M_t\le t(C+k\log17)+kL(1+t/L).
+\]
+Since $H_t\ge \alpha kt$ by tracking and $\lambda-\log L\le\ell$, this gives
+\[
+ \text{E}(H_t-\alpha kt)+\text{E} E_t\le 10knb/\lambda=10kL/b^2 .      \qquad (15)
+\]
+For use at a step $t$, take $D_i(t)$ after any reset at $t$. If $D_i^-(t)$ is the value just before that reset, the cut coin is independent of it. Thus
+\[
+   \sum_{t=0}^{n-1}\text{E}\sum_i D_i(t)\le L\,\text{E} E_n\le10knd . \qquad (16)
+\]
+Here $D_i(0)=0$. In detail, the expected sum of sampled pre-cut values at times $1,\ldots,n-1$ equals $1/L$ times their full expected sum. The sampled sum is bounded by $E_n$. Resetting only decreases the current discrepancy, giving (16).
+
+\subsection*{Two scales of precision}
+
+For a candidate state, in addition to the local factor $Z$ of Lemma 11, use the global factor
+\[
+               Y=1+\frac{h/A}{(1+|a-p_i h|/A)^2}.
+\]
+Its mean is at most nine by integrating the second term over the real line with density bounded by four. For each fixed state the $Y$ factors depend only on the global slopes. Condition on these slopes, the cuts so far and the history up to the start of the segment. The local slopes are still independent given this information, because the cuts are independent of the fresh slope draws. Apply Lemma 11 to the product of $Z$ factors, then integrate the product of $Y$ factors over the original independent global slopes. Thus the expected sum of $\log(YZ)$ on the selected trajectory is at most $n(C+k\log(9\cdot512))$.
+
+\lead{Global earnings.} Write $e=a-p_i h$. By (12), within any segment
+\[
+           |e|\le\max\{|e^0|,\text{segment length}\}+2D+1 .
+\]
+Indeed $(u-p_i)(h-h^0)$ opposes $e^0$ when $h\ge h^0$, with magnitude at most the length. If $h<h^0$ its magnitude is at most $D$. Iteration up to $t$ bounds $|e|$ by the longest segment plus $2E_t+J_t$, using only that coordinate's part of $E_t$.
+
+The expected longest segment is at most $4A$. A segment of length greater than $j$ needs a start followed by $j$ missed cuts. A union over possible starts therefore bounds this tail by $(1+n/L)\exp(-j/L)$. Sum this tail starting at $\lceil 2Lb\rceil$, bounding earlier terms by one and using $1+n/L\le2\lambda$. By (15) and $\text{E}J_t\le1+n/L\le A$, the expected sum of $|e|$ at any time is at most $6kA$.
+
+Now $\log Y\ge\log(1+h/A)-2|e|/A$. Since $h\ge \alpha t$, summing the first term gives at least $k\log(n!)-kn\log(A/\alpha)$. Consequently
+\[
+         \text{E}\sum_{t,i}\log Y_i(t)\ge kn(\ell-4\log b-13-\log(1/\alpha)).     \qquad (17)
+\]
+This step charges past information even in a segment where the local pair starts at zero.
+
+\subsection*{Precision inside a segment}
+
+In every segment mark the last upcrossings from zero to its final rank, separately for each coordinate. There are $M_n$ marks. The expected sum of their log factors is at least
+\[
+   \text{E} M_n\log L-kL\,\text{E}J_n\ge \alpha kn\log L-2kn .
+\]
+By (15) the expected number marked is at most $\alpha kn+10knb/\lambda$. We now show that almost every remaining step retains a substantial local count too.
+
+Let $s$ be the last reset time at or before $t$, including zero. A pair $(i,t)$ is exceptional if either
+\[
+                   t-s<L/b,\qquad h_i(s)-\alpha s>\alpha L/(2b)
+\]
+holds. The first condition costs at most $4kn/b$ pairs in expectation. Indeed, each segment contributes at most $\lceil L/b\rceil$ times and $\text{E}J_n\le1+n/L$. For fixed $t$ the expected sum of $h_i(s)-\alpha s$ is at most $10kL/b^2$. To see this, condition on the identity $s=j$. The event depends only on cuts at and after $j$, independent of the state reached just before that cut. Apply (15) at $j$ and average. Each summand is nonnegative, so the second condition costs at most $20kn/(\alpha b)$ pairs.
+
+Outside this exception, $h'\ge h_i(t)-h_i(s)\ge \alpha L/(2b)$. Every unmarked, nonexceptional pair therefore earns by (13) at least
+\[
+              \ell-2\log b-\log(2/\alpha)-2D_i(t)/d .
+\]
+The total expected discrepancy charge is at most $20kn$ by (16). The exceptional and extra marked pairs cost at most $((4+20/\alpha)/b+10b/\lambda)\ell\,kn\le(5+20/\alpha)kn$ in this estimate. Combining both local contributions gives
+\[
+ \text{E}\sum_{t,i}\log Z_i(t)
+     \ge kn(\alpha\log L+(1-\alpha)\ell-2\log b-50/\alpha).
+\]
+Use $\log L=\lambda-\ell+3\log b$ and add (17). Comparison with the upper bound on the product in the preceding subsection gives (11), since $50/\alpha+13+\log(1/\alpha)+\log(9\cdot512)\le200/\delta$. The first level of slopes controls the accumulated position of each label. The second tests what the machine can retain between resets without sacrificing progress.
+
+\subsection*{A schedule for every prefix}
+
+Choose an integer $M\ge\max\{12,6/(1-\alpha)\}$. Count exactly until $t=M^2$ or the horizon, whichever comes first. At subsequent block boundaries maintain a lower endpoint with gain at least $\alpha t+t/M$ in each coordinate. This holds after the initial phase. For a block starting at $t$, take
+\[
+     P=\lfloor t/M\rfloor,\qquad r=\lfloor P/M\rfloor,\qquad
+     B=\lceil \alpha P\rceil+5r .
+\]
+Use the packing in Lemma 8 to count $B\le P$ positions per coordinate on $\lceil k B/P\rceil$ rows, rounding at the start and after each piece. If a last block overhangs the horizon, simply stop it early. On a complete block the gain increases by at least $B-3r\ge \alpha P+P/M$. Even partway through a block the previous surplus covers the requirement, since
+\[
+                      3r+\alpha P\le P\le t/M .
+\]
+Ignored positions contribute zero gain. The decoder at each time $s$ uses the guaranteed gain $\alpha s$, returning the retained lower endpoint plus $(1-\alpha)s/2$. This proves simultaneous correctness on every input.
+
+Take $M=\lceil\lambda\rceil$ in Theorem 10. At most $\alpha k+6k/M+1$ rows count simultaneously. An idle endpoint has at most $1+(t+P)/r\le 6M^2$ possible values, using $r\ge P/(2M)$ and $t<M(P+1)$. Each active endpoint has at most $n+1$ values. Thus the log width is at most
+\[
+ (\alpha k+6k/M+1)(\lambda+1)+(1-\alpha)k\log(6M^2).
+\]
+Here the actual row count is at least $\alpha k$. The initial phase costs at most $k\log(1+M^2)$. These estimates give the claimed upper bound, finishing Theorem 10.
+
+\lead{Unequal accuracies away from an integer.} For the $\alpha_i$ of Theorem 1 require error $(1-\alpha_i)t/2$ throughout. If $\rho$ is nonintegral, choose $M$ at least $12$, $6k/(\lceil\rho\rceil-\rho)$ and $6/(1-\alpha_i)$ for every $\alpha_i<1$. Reserve full rows for exact coordinates. On the others replace $\alpha P$ by $\alpha_i P$ in $B$, and maintain surplus $t/M$. Now $3r+\alpha_i P\le P$, and the total lengths fit $\lceil\rho\rceil$ rows. The initial width is at most $(1+M^2)^k$. The later width is at most $(n+1)^{\lceil\rho\rceil}(6M^2)^{k-\lceil\rho\rceil}$, using the same slot count as before. This proves the same order as Theorem 1. The fixed-dimensional order for tracking at interior integer thresholds remains open here.
+
+\section*{9. Insertion and deletion in parallel}
+
+Suppose each input is in $\{-1,0,1\}^k$, independently choosing a deletion, no change or an insertion in every coordinate. We estimate each net balance at the end with error $n/3$. A strict stream keeps every balance nonnegative at every prefix. Write $W_+$ for this promised problem and $W_{\pm}$ for unrestricted balances. This is a parallel model. A stream updating just one named item per round has a smaller alphabet.
+
+\lead{Theorem 12.} For $\lambda=\log n\ge64$ and $\ell=\log\lambda$,
+\[
+ k\lambda/2-k(2\ell+15)\le \log W_+
+       \le k\lambda/2+k\ell+30k+2\lambda .                        \qquad (18)
+\]
+For every fixed odd $k$, $W_+=\Theta(n^{\lceil k/2\rceil})$. For unrestricted balances the binary terminal orders of Theorems 1 and 3 at error $n/6$ apply up to factors depending only on $k$, and $\log W_{\pm}=(2/3+o(1))k\log n$ as both parameters diverge.
+
+\lead{Unrestricted balances.} Restricting to signs gives the binary lower bound, since the sum is twice the number of positive signs minus $n$. Conversely, shift each update by one, so an exact count on $P$ positions ranges from zero to $2P$. Use the binary schedules in these doubled units. Double all rounding steps and threshold caps. A failed threshold of $2d_j$ on a block of length $2T$ leaves at least $4T-2d_j+1\ge2T$ units of deficit. Success supplies at least $2T$ units in total. Every certified gain doubles, and each active integer range costs at most twice the former number of states. The constructions in Sections 4 and 5 therefore cost at most $2^k$ times their stated bounds. Subtract $n$ when decoding.
+
+\lead{Why the promise matters.} A strict stream can ignore its first $2n/3$ updates and then count exactly, up to integer rounding. The ignored balance has range only $2n/3$. Ignoring the last $2n/3$ updates gives no such guarantee. The lower bound must account for the time at which each coordinate begins acquiring information. We give later steps greater weight.
+
+The main difficulty is that a negative sign may be illegal for a minimum witness. At a state containing a zero balance we force a positive sign. This can create progress without a tight label, but only below an explicit line. The last time a trajectory meets that line plays the role of a release time. A logarithmic integral then charges the same amount regardless of the release time.
+
+\subsection*{The lower bound under nonnegativity}
+
+Restrict to signs. Compute labels $a,z$ from legal prefixes, counting positive and negative signs respectively. Thus $a\ge t/2$, and at time $n$ each $h\ge 2n/3$. With $0<\epsilon\le1/64$ and $n\ge4/\epsilon$, use independent uniform slopes in $[1-\epsilon,1-\epsilon/2]$. Follow Lemma 4 except that we force a positive sign whenever $a=t/2$. The joint letter is legal for every prefix at the selected state. In particular, all the separate minimum witnesses can be extended.
+
+Write $F_t$ for the rank in one coordinate at time $t$. At a forced step its next rank is at most
+\[
+            \max\{F_t,\lceil(t/2+1)/p\rceil\},
+\]
+since only the positive count needs to rise. The ceiling is at most $t/2+2\epsilon n$, using $p\ge1-\epsilon$, $1/(1-\epsilon)\le1+2\epsilon$ and $\epsilon n\ge4$. For each coordinate let $s$ be the last time with $F_s\le s/2+2\epsilon n$. This exists and is less than $n$. After $s$, even a forced step cannot raise the rank. At $s$ a forced step would violate the choice of $s$. Hence among steps $t>s$ at least $2n/3-s/2-2\epsilon n-1$ are tight with $h>2\epsilon n$.
+
+Assign step $t$ weight $\omega_t=\int_{t/n}^{(t+1)/n}(4/3-x)^{-1}\,dx$. The weights increase and sum to $\log4$. For $y=s/n$ an interval starting at $y$ of length $2/3-y/2$ has integral $\log2$. Indeed $4/3-(y+2/3-y/2)=(4/3-y)/2$. The right endpoint is at most $7/6$, where the integrand is six. Placing all charged steps as early as possible and losing length at most $2\epsilon+1/n$ gives weight at least $\log2-14\epsilon$ per coordinate. Thus the mean number charged, using normalized weights and slopes, is at least $k/2-11k\epsilon$.
+
+For fixed odd $k$, set $\epsilon=1/(64k)$ and $m=\lceil k/2\rceil$. At least $m$ charges occur with probability at least $1/(4k)$. A fixed label costs at most $1/(\epsilon^2 n)$ for a charge, since its tight interval has length $1/h$ and the slope density is $2/\epsilon$. The state and subset union gives $W_+\ge(\epsilon^2 n)^m/(4k\,2^k)$.
+
+For (18), take $\epsilon=1/\lambda$. The factors $1+h I_{\text{tight}}$ have mean at most $1+2/\epsilon$ for fixed labels, with $I$ the indicator. As in Section 5, Jensen gives
+\[
+ \log W_+\ge (k/2-11k\epsilon)\log(2\epsilon n)-k\log(1+2/\epsilon).
+\]
+This proves the lower bound.
+
+\subsection*{Two groups for strict streams}
+
+Use shifted updates in $[0,2]$ and write $a=\lfloor2n/3\rfloor$, $m=\lceil k/2\rceil$. Count $m$ coordinates exactly for the first $a$ steps, then round down to multiples of $r$. Count the other $k-m$ exactly on the suffix. Each of these latter coordinates has a prefix contribution in $[a,2a]$ by nonnegativity, so its final diameter is at most $a$.
+
+Give every early coordinate an extra interval of length $2r$ in the suffix, carrying forward the rounded lower endpoint and rounding down once more at the end of its interval. Its final diameter is at most
+\[
+                     2(n-a-2r)+2(r-1)\le 2n/3 .
+\]
+This inequality includes the integer rounding in $a$. Use midpoint decoding and subtract $n$.
+
+For odd $k$ and $n\ge12m$, take $r=\lfloor(n-a)/(2m)\rfloor\ge n/(12m)$. One spare row fits all extra intervals. The number of active integer ranges is at most $m$ at every time and each saved endpoint uses at most $24m+1$ levels. Width is at most $(2n+1)^m(24m+1)^k$. With the weighted lower bound this proves the odd case for $n\ge256k$.
+
+For arbitrary $k$ in (18), take $r=\lceil n/\lambda\rceil$. The extra intervals fit on $\lceil m/\lfloor(n-a)/(2r)\rfloor\rceil\le24k/\lambda+1$ rows. Each saved endpoint uses at most $2\lambda+1$ levels. Bounding the number of active ranges by $k/2+24k/\lambda+1$ during the suffix gives
+\[
+ \log W_+\le(k/2+24k/\lambda+1)\log(2n+1)+k\log(2\lambda+1).
+\]
+This also covers the prefix and implies (18).
+
+\section*{10. The exponent for slowly growing dimension}
+
+The constants also say when the jumps in Theorem 1 remain visible beyond fixed dimension. At error $n/3$ let $U$ be the formula inside its order bound. Thus $U=n^{\lceil k/3\rceil}$ off multiples of three. At a multiple of three take $m=k/3$ and $U=n^k/S^{k-m}$. Uniformly for
+\[
+                      n\ge (128(k+1))^{2(k+1)}
+\]
+the bounds above imply
+\[
+                  |\log W-\log U|\le 8k\log(512k).
+\]
+
+\lead{Verification.} Away from multiples of three the two fractional gaps in Sections 3 and 4 are each at least $1/3$. Their inverse lower and upper multipliers are at most $(512k)^{2k}$. At a multiple of three take $\eta=1/3$, $c=1/(64(k+1))$. The displayed horizon passes the tests in Section 2, and $0\le D<k$ makes $V=U$. In Lemma 6,
+\[
+              C\le(80k)^{3(m+1)},\qquad K\le(80k)^4
+\]
+using $2^k=8^m$. In Section 3 use $b_m(1/2)^{-1}\le(512k)^{2k}$ and $240K\le(512k)^5$. Each inverse in the minimum defining $c_-$ is at most $(512k)^{8k}$. In the Appendix, $2+\log48<6$ and $1+\log5<3$ give $c_+\le(512k)^{8k}$ directly.
+
+Consequently, along any growing sequence with $k\log k=o(\log n)$, the exponent $\log W/\log n$ differs from $\log U/\log n$ by $o(1)$ in absolute terms. Even an order-one change in the exponent can be detected in this regime.

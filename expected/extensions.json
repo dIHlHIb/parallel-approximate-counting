@@ -1,0 +1,11 @@
+{
+  "adaptive path steps": 64319,
+  "signed reset pairs": 2205,
+  "strict endpoint product tests": 2016,
+  "strict large diameter tests": 1440,
+  "strict legal words in both roles": 146505,
+  "strict state transitions": 3375,
+  "tracking prefix budgets": 426193,
+  "tracking row allocations": 720,
+  "two-piece endpoint tests": 4320
+}
