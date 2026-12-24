@@ -38,6 +38,36 @@ For the positive certificates we build actual transitions by choosing the first 
 
 Only assertions and exact calculations decide the finite tests. Fixed pseudorandom seeds select test cases. Large schedules use interval lengths instead of materializing the entire stream. The substitutions above do not verify the logarithm estimates or the limiting statements.
 
+## Part III tests
+
+[regimes.py](computations/regimes.py) runs under the same driver. The fields below describe [its local record](expected/regimes.json). All demand, floor, slope and margin comparisons in these new tests use integers or fractions.
+
+### Nonnegative balances
+
+For two signed coordinates we propagate the exact set of pairs consisting of a machine state and the true balance vector, starting from zero. We try all nine letters at each pair, suppress illegal moves and retire the lower index on a simultaneous trigger. A second calculation propagates each coordinate separately using true balances, the first crossing time, the balance at the switch and raw increments on the two later intervals. It chooses a winner only after combining the first-passage classes. It then forgets the hit times. The complete terminal sets must be identical. Both decoder intervals must cover the true balances within the allowed diameter.
+
+| Length | Trigger | Peak states | Terminal pairs |
+|---:|---:|---:|---:|
+| 9 | 2 | 72 | 1,364 |
+| 13 | 2 | 196 | 9,858 |
+| 14 | 3 | 155 | 9,537 |
+| 19 | 4 | 189 | 18,216 |
+| 23 | 5 | 203 | 30,878 |
+
+These widths are for the particular construction with the displayed small trigger values. No minimum is asserted. The tests require a positive rounding unit and a valid no-crossing interval.
+
+### Tracking
+
+Four small schedules start with an exact prefix, followed by a rounding switch, three entire blocks and one truncated block. For each saved endpoint the program keeps a bit set of every possible true count. At every prefix it compares that set to an independent integer gain budget. The respective numbers of endpoint visits are 8,728, 10,627, 27,671 and 27,905. These small parameters exercise the second stage of Section 11. Fifteen separate large integer powers check the formula for the switch scale, the balance of the two width estimates and the loss inequality. They do not materialize a large machine.
+
+### Terminal releases and the tie
+
+For horizons and job counts from one to four, the calendar test enumerates the 4,270 nonincreasing row lists and sorted release lists with releases before the horizon, allowing repeated releases. For each pair it computes the largest common integer demand from suffix cuts and independently from all time-subset cuts. Both calculations allow positive demand in 1,924 cases. With releases 0, 2 and rows 0, 2, 1, 1, the suffix calculation alone allows two and the all-subset calculation allows only one. Serving the later job twice would leave only one usable time for the first job. This control illustrates why (33) uses nonincreasing rows.
+
+The thirds test uses rational parameters on a finite grid. In 394 nonflat cases it verifies the strict lower comparison and checks an explicit delayed release against every window breakpoint. In 103 flat cases the two precision inequalities agree with the reduced rule. The example offsets 5/6 and 9/5 differ by 29/30. There is no numerical extrapolation from the grid.
+
+The boundary test checks 128 consecutive integer norm identities and the two signs of the approach for 100 pairs of perturbed ratios. With the ratio scaled by its critical value, the two strict exponents can be separated by their midpoint. All comparisons involving a square root are made by squaring positive quantities. The program does not decide an exact tie, construct the diagonal subsequence numerically or infer asymptotics from the finite identities. The argument for the opposite eventual decisions is in Section 16 and has not been separately reviewed.
+
 ## Lean coverage
 
 [Core](lean/Core.lean), [Semantics](lean/Semantics.lean) and [Packing](lean/Packing.lean) cover the path rule, label witnesses, residual programs, prefix implications, grid counts in one coordinate and deterministic crossing inequalities. [Grid](lean/Grid.lean) proves finite sum exchange, factorization, a selection inequality and a crossing implication for integer masses. Applying these general results to the actual events and constants is a paper step.

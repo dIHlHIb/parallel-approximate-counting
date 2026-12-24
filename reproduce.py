@@ -26,7 +26,7 @@ def require(test, msg):
 def numbers(core):
     tasks = ["check", "attacks", "lower"]
     if not core:
-        tasks.extend(["extensions", "general"])
+        tasks.extend(["extensions", "general", "regimes"])
     for name in tasks:
         expected = "results" if name == "check" else name
         data = json.loads(run(name))
@@ -83,7 +83,7 @@ def lean(core):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lean", action="store_true", help="also check the formal lemmas")
-    parser.add_argument("--core", action="store_true", help="omit checks specific to Part II")
+    parser.add_argument("--core", action="store_true", help="omit checks specific to Parts II and III")
     args = parser.parse_args()
     numbers(args.core)
     if args.lean:

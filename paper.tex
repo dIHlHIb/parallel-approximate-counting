@@ -13,14 +13,18 @@
 \begin{document}
 
 \banner{Critical widths for parallel}{approximate counting}
-\centerline{\textbf{dIHlHIb}\qquad 24 December 2026}
+\centerline{\textbf{dIHlHIb}\qquad Version 2\qquad 24 December 2026}
 
 \lead{Abstract.} Wang established the order of the number of bits needed to count parallel binary streams with additive error $n/3$. We determine the width up to constant factors for every fixed number of streams and every fixed vector of linear tolerances. Three streams at error $n/3$ require $\Theta(n^{3/2}/\sqrt{\log n})$ states. The logarithm comes from the first integer threshold in the sum of the required accuracies. We also determine the transition on either side of each integer. Theorem 2 confirms $\Omega(k\log n)$ bits. The stronger width proposal $(cn)^k$ fails by time sharing.
 \ifdefined\CoreOnly\else
-When $n$ and $k\log\log n/\log n$ diverge, requiring error $t/3$ at every time $t$ costs an extra $(1+o(1))k\log_2\log n$ bits. Under parallel insertions and deletions with nonnegative balances, the leading coefficient of $k\log_2 n$ at terminal error $n/3$ is $1/2$ as $n,k$ grow.
+For three streams, requiring error $t/3$ at every time raises the order to $n^{5/3}$. We give the exponent for fixed accuracy vectors and also resolve the intermediate scale $k\asymp\log n/\log\log n$ for a fixed common accuracy to additive $o(1)$ in the exponent. With deletions and nonnegative balances, $2m$ streams at terminal error $n/3$ require $\Theta_m(n^{2m(m+1)/(2m+1)})$ states for fixed $m$.
 \fi
 
-\lead{Authorship and review.} The proofs, programs and text were produced with heavy use of AI systems. Independent AI reviews re-derived the proofs in earlier versions of this text. It was then condensed without changing a theorem. No human expert or journal has reviewed this work.
+\lead{Authorship and review.} The proofs, programs and text were produced with heavy use of AI systems. Independent AI reviews re-derived the proofs in earlier versions of this text. It was then condensed without changing a theorem.
+\ifdefined\CoreOnly\else
+The review of Theorems 13 to 17 read working notes, before Part III was written. Section 16 has had no separate review.
+\fi
+No human expert or journal has reviewed this work.
 
 \section*{Part I. Terminal counting}
 \subsection*{1. The question and prior work}
@@ -319,16 +323,23 @@ Since $m\le R+6k/\log n+1$, $\log(n+1)\le \log n+1$ and $m\le k$, this proves Th
 \ifdefined\CoreOnly\else
 \newpage
 \input further.tex
+\newpage
+\input thresholds.tex
+\input middle.tex
 \fi
 
 \section*{Limits and verification}
 
 The bounds concern worst-case deterministic machines with free time and joint letters. They do not cover random failure, a charged clock or streams updating only one named item per round. The fixed-dimensional transition assumes that all nontrivial gain fractions are bounded away from zero.
 \ifdefined\CoreOnly\else
-Our two estimates for growing dimension can leave an uncertainty of order $\log n$ near $k$ of order $\log n/\log\log n$. Theorem 10's second terms require the stated growth regime. We do not determine fixed-dimensional tracking at interior integer thresholds or the precise width for a fixed even number of strict counters.
+Part III holds at fixed accuracy parameters. The intermediate formulas give $o(\log n)$ error in log width. They do not determine the multiplicative constant, or feasibility at the excluded ties. Section 16 gives an example there. It arose in the review of Theorem 17 and has had no separate review. The wording of Part III has not been reviewed again since it was written from the reviewed notes. The signed result assumes legal prefixes and terminal output. No assertion here gives its precise second term in growing dimension.
 \fi
 
-The accompanying code independently computes the two-stream minima for lengths one through nine and checks the certificates on all 349,524 words. Larger tests use integer and rational substitutes for logarithmic scales. They test the schedules, not the asymptotics. Lean verifies parts of the argument, including the two-stream program, rank rule, finite product counting and rounding. No main theorem has been formalized end to end. The supplement specifies the boundary.
+\ifdefined\CoreOnly\else
+The new finite tests compare two constructions of the same signed state sets, check all time subsets against the suffix criterion, and verify integer identities in the boundary example. They cannot decide a limiting width from a finite grid.
+\fi
+
+The accompanying code independently computes the two-stream minima for lengths one through nine and checks the certificates on all 349,524 words. Larger tests use integer and rational substitutes for logarithmic scales. They test the schedules, not the asymptotics. Lean verifies parts of the argument, including the two-stream program, rank rule, finite product counting and rounding. The formal checks cover selected earlier ingredients. No main theorem has been formalized end to end. The supplement specifies the boundary.
 
 \section*{Appendix. Constants for Theorems 1 and 3}
 
@@ -349,7 +360,7 @@ For $m=1$, $J\ge\eta n/(16T)$ and $H_J\ge\max\{1,\log J\}$ give $L_1(T)\le(2+\lo
 \]
 This proves (1), including the constants, and finishes Theorems 1 and 3.
 
-\newpage
+\ifdefined\CoreOnly\newpage\fi
 \section*{References}
 
 \refentry{1}{Yichuan Wang. Tight streaming lower bounds for deterministic approximate counting. \emph{SODA}, 2076–2094, 2025. DOI 10.1137/1.9781611978322.66. Numbers refer to the full version, arXiv:2406.12149v1. A journal version, \emph{ACM Transactions on Algorithms}, 2026, DOI 10.1145/3821634, was not compared.}

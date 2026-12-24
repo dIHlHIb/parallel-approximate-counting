@@ -1,0 +1,293 @@
+\newpage
+\section*{13. When one more row still matters}
+
+Consider binary counting with $n\to\infty$, $\lambda=\log n$, $\ell=\log\lambda$, and $k\ell/\lambda\to c\in(0,\infty)$. For a fixed common gain $0<\alpha<1$ let $\rho=\alpha k$. Use terminal error $(1-\alpha)n/2$ for $W_E$ and prefix error $(1-\alpha)t/2$ for $W_A$. In this range an additive $O(\lambda)$ in log width can hide the entire effect of integrality. We give absolute $o(1)$ errors in $\log_n W$. We begin with the case $\alpha=1/3$ of the general results proved in Sections 14 and 15.
+
+\lead{Theorem 15 (one third).} Put $c=3a$ and fix the residue of $k$ modulo three. For terminal width test $n^{h+x}$ with $h$ integral, $h-k/3$ fixed and $0<x<1$ fixed. Define
+\[
+ d=\lceil a-x\rceil,\qquad e=\lceil2a-x\rceil,\qquad Z=3h-k-d-e.
+\]
+Omit integral ceiling arguments and ties in the numerical inequalities that follow. For every remaining test, eventually $W_E\le n^{h+x}$ exactly under these rules.
+
+\lead{Positive or negative balance.} For $Z>0$ accept. For $Z<0$ reject.
+
+\lead{Zero balance.} Accept if $d>0$. For $d=e=0$ accept precisely if $3x>2+2a$. For $d=0,e=1$ accept precisely if $2x>1+a$. These exhaust the possibilities.
+
+Then $\log_n W_E=k/3+\inf(h-k/3+x)+o(1)$ over the accepted regular tests. For every-time answers,
+\[
+ \log_n W_A=k/3+4a+j_k+o(1),\qquad
+ j_k=4/5\ \text{if }3\mid k,\quad j_k=\lceil k/3\rceil-k/3\ \text{otherwise}.
+\]
+
+For example at $a=1/4$ and $3\mid k$ the terminal offset is $5/6$ and the tracking offset is $9/5$. Thus tracking costs $(29/30+o(1))\log_2 n$ extra bits. Substituting this dimension in the large-ratio premium of Section 6 would instead predict a coefficient $3/4$, outside that result's hypotheses.
+
+\subsection*{What changes in the proof}
+
+At a fixed vertex the earlier arguments price a simultaneous step by the number of possible ranks it can distinguish. We now also need to price coordinates between their active periods. For tracking we separate two kinds of information using independent restart times. A single common restart would create an entire layer of small ranks. For terminal estimates we must decide when each coordinate first needs storage. This leads to an optimization over finitely many release times. The proof of Theorem 15 by specialization finishes in Section 15.
+
+\section*{14. Tracking at any fixed common gain}
+
+\lead{Theorem 16.} In the regime of Section 13 choose $m$ nearest to $\rho$ with a fixed tie rule. Set $f=\rho-m$. Pass to any subsequence with fixed sign of $f$ (including zero) and convergent $f$. If $f\to0$, also take an extended limit $\nu=\lim(-\log|f|)/\ell$, using infinity at zero. Write
+\[
+ B=2(1-\alpha)c,\qquad b=\alpha c,\qquad \gamma_0=1/(B+b).
+\]
+For a nonzero limit of $f$, $\log_n W_A=\lceil\rho\rceil+B+o(1)$. When $f\to0$ put $z=\min(\nu,\gamma_0)$. Then
+\[
+ \log_n W_A=m+B+J+o(1),\qquad
+ J=Bz\ \text{if }f\le0,\qquad J=1-bz\ \text{if }f>0 .
+\]
+The two formulas meet at $z=\gamma_0$. At one third, $b=a$, $B=4a$ and $B\gamma_0=4/5$, proving the tracking assertion of Theorem 15.
+
+\subsection*{Construction}
+
+Use the prefix blocks of Section 8. At most $\lceil\rho+6k/M\rceil$ rows count simultaneously and complete boundaries have per-coordinate surplus $t/M$. If $\log M=(1+\eta+o(1))\ell$ and the phase horizon $P$ satisfies $\log P=\lambda-\gamma\ell+o(\ell)$, then $j=\rho+O(1)$ rows cost at most
+\[
+                     j-b\gamma+B(1+\eta)+o(1)
+\]
+in log-base-$n$ width. Indeed active coordinates use at most $P+1$ values, idle ones $O(M^2)$, and $\log k=\ell-\log\ell+O(1)$. The initial $M^2$ exact positions contribute only $O(k\log M)=O(\lambda)$ to natural log width.
+
+When the gap below $\lceil\rho\rceil$ is bounded below, take $M$ a sufficiently large constant times $k$ and use the ceiling number of rows. This includes the approach from above an integer with $\nu=0$. For $f\to0$ from below and $\nu<\gamma_0$, take $M=\lceil12k/|f|\rceil$ and $m$ rows, giving $\eta=\nu$.
+
+In the remaining cases take fixed $\gamma>0$ just below $z$ for $f>0$ and just below $\gamma_0$ otherwise. Use $M=12k$ and at most $m+1$ rows until the first full boundary $P\ge n/\lambda^\gamma$. Its overshoot factor is $1+O(1/k)$. The first cost is at most $m+1+B-b\gamma+o(1)$. Thereafter use blocks of length $l=\lfloor P/(4M)\rfloor$ and serve $\lfloor ml/k\rfloor$ positions per job by wrapping on $m$ rows. Round to multiples of $r=\lfloor l^2/(100n)\rfloor$ at the switch and after each piece. Against the exact target, partial service, floors, rounding and the possible shortage from the fractional part lose at most
+\[
+            l+(1+n/l)+(3+2n/l)r+\max(f,0)n/k\le P/M.
+\]
+Here $n/l=o(l)$ and $\max(f,0)n=o(P)$. The later cost is at most $m+B(1+\gamma)+o(1)$ since idle fields have at most $1+n/r$ values. Letting $\gamma$ approach the designated value proves the upper bound.
+
+\subsection*{Two estimates for a stopped walk}
+
+For the lower bound suppose $\log w\le C$ where $C/\lambda=\rho+O(1)$ is a fixed positive amount below the asserted exponent. Fix $\gamma\ge0$ and $U=n\lambda^{-\gamma+o(1)}\le n$. For a sufficiently small fixed $0<\epsilon<1/8$ take
+\[
+ L=U\lambda^{-1+3\epsilon},\quad A=L\lambda^\epsilon,\quad
+ t_0=\lceil U\lambda^{-\epsilon}\rceil,\quad
+ d_1=L\lambda^{-1+3\epsilon},\quad d_2=d_1\lambda^{-\gamma}.
+\]
+Use Section 8's global slopes and inward-biased local slopes. Independently in each coordinate, cut after each incoming bit with probability $1/L$, independently of all slope seeds. Start the next path on the actual current minima before the next departure. Use (20) with $m$ replaced by $\rho$ and common $\alpha$. Stop at the first time $M_t-\rho t\ge U$ or at $n$. Through this time $\tau$ the total surplus plus total discrepancy is at most $U+k$. For probability bounds that ignore stopping, continue the same random walk to the horizon.
+
+For a fixed candidate vertex use the global and local factors of Sections 6 and 8,
+\[
+ Y_i=1+\frac{h_i/A}{(1+|a_i-p_i h_i|/A)^2},\qquad
+ Z_i(d)=1+h'_i I_i+\frac{h'_i/d}{(1+D_i/d)^2}.
+\]
+Here $p_i$ is the global slope, $h'_i$ the local positive-part height and $I_i$ local tightness. For either $d=d_1,d_2$, at the actual state at a fixed departure,
+\[
+                 \sum_i\log(Y_i Z_i(d))\le C+\epsilon\lambda        \qquad (26)
+\]
+except with probability $n^{-\Omega(1)}$. Indeed condition on all global slopes and cut times. Group coordinates by latest start and integrate the latest group first. At this point the factors for earlier starts are measurable from the fixed target and the history preceding these draws. Lemma 11 bounds the conditional product for the latest local group by $512$ per coordinate. Repeat backwards, then integrate the global factors for at most nine each. Summing over states and using Markov proves (26) since $k=o(\lambda)$. Thus except with probability tending to zero there are at most $n^{1-\xi}$ failing departures for some $\xi>0$, by expectation and Markov over times. Even $k$ marks per failure cost $o(U)$ overall.
+
+Write $D_i(t)$ after the cut decision. Reaching time $t\le\tau$ is determined before its toss. The sampled pre-cut discrepancies are included in $E_\tau$, and post-cut discrepancies can only be smaller. Therefore
+\[
+          \mathop{\text{E}}\sum_{t<\tau}\sum_iD_i(t)\le L(U+k).
+\]
+The expected number of departures with more than $\epsilon k$ discrepancies above $d_1$ is at most $L(U+k)/(\epsilon k d_1)=O(U\ell/\lambda^{3\epsilon})$. For $d_2$ it is $O(n\ell/\lambda^{3\epsilon+o(1)})$. With probability tending to one there are only $o(U)$ and $o(n)$ respective exceptions.
+
+\subsection*{Most coordinates retain information at both scales}
+
+With probability tending to one the total segment count is at most $3kn/L$ and the longest segment has length at most $A$. Use the binomial count for the first assertion. For the second, sum the probabilities of starts times their conditional probability of lasting too long, at most $k(1+n/L)\exp(-\lfloor A\rfloor/L)$. The segment count is polylogarithmic in $n$. As in Section 11,
+\[
+             |a_i(t)-p_i h_i(t)|\le A+2E_i(t)+J_i(t)
+\]
+where $E_i(t)$ and $J_i(t)$ count discrepancy and segments for that coordinate. Through the stop only $o(k)$ coordinates have $E_i(t)>A$ since $(U+k)/A=o(k)$. Using $h_i\ge\alpha t$, for all other coordinates $\log Y_i\ge(1-5\epsilon)\ell-O(1)$ at $t\ge t_0$, and at least $(1+\gamma-5\epsilon-o(1))\ell-O(1)$ at $t\ge n/\lambda^\epsilon$.
+
+Fix $t\ge t_0$. The probability of at least $\epsilon k$ ages below $L/\lambda^\epsilon$ is at most $2^k(2/\lambda^\epsilon)^{\epsilon k}=n^{-\Omega(1)}$ by independence of cut sequences. Also put $s_0=\alpha L/(2\lambda^\epsilon)$. At each step $v\le\tau$ the pre-toss set with $h_i(v)-\alpha v>s_0$ has size at most $(U+k)/s_0=O(\lambda^{1-2\epsilon})$. In the last $\lceil A\rceil+1$ steps count cuts on these sets, taking empty sets after stopping. Pad the predictable set each step with independent dummy coins to the same integer bound. This dominates the count by a binomial of mean $O(\lambda^{1-\epsilon})$. The probability of at least $\epsilon k$ such successes is at most $(O(\ell/\lambda^\epsilon))^{\epsilon k}=n^{-\Omega(1)}$. The initial time has zero surplus. The length bound covers every relevant latest start.
+
+By Markov over times, apart from $o(U)$ departures after $t_0$ and before stopping, all but $2\epsilon k$ coordinates therefore have $h'_i\ge\alpha L/(2\lambda^\epsilon)$ by subtracting the starting height. Together with the discrepancy estimates, for all but $3\epsilon k$ coordinates the local idle prices $\log Z_i(d_1)$ and $\log Z_i(d_2)$ are at least $(1-4\epsilon)\ell-O(1)$ and $(1+\gamma-4\epsilon)\ell-O(1)$ respectively. The first allows $o(U)$ exceptional times and the second $o(n)$. All events used here hold together with probability tending to one.
+
+\subsection*{Recovering the integer number of rows}
+
+Close the segments at $\tau$ and mark as in Section 11. Discard marks of preshoot rank below $L/\lambda^{\gamma+4}$. At most $O(kn/\lambda^{\gamma+4}+kn/L)=o(U)$ marks are lost. Each retained mark costs at least $\log L-(\gamma+4)\ell$ in $\log Z_i$, and at least $\log L-\epsilon\ell-O(1)$ on the good local heights. Even the weaker bound in (26) forces the retained count to be at most $\rho+O(1)$ outside the polynomially few failures, because $k\ell/\lambda$ is bounded. Thus an exceptional set of $o(U)$ times contributes only $o(U)$ excess above $\rho$, and likewise for $n$.
+
+If $j=\rho+O(1)$ marks are available, use exactly $j$, all global terms and the other local idle prices. In units of $\lambda$ the left side of (26) is at least
+\[
+ j+B-b\gamma-O(\epsilon)-o(1)\quad\text{outside }o(U)\text{ times},
+\]
+\[
+ j+B(1+\gamma)-O(\epsilon)-o(1)\quad\text{outside }o(n)\text{ times}.
+\]
+The first adds $-b(1+\gamma)$ from the marks, $c$ from global prices and $(1-\alpha)c$ from idle ones. The second multiplies both positive terms by $1+\gamma$. Exceptional coordinates cost $O(\epsilon)$ since selected marks retain their weaker bound. The initial portions before the stated time thresholds are included in the exceptional times. When either bound beats $C/\lambda$ by a fixed margin, take $\epsilon$ sufficiently small. The total marks are then at most $(j-1)\tau+o(U)$ or $(j-1)\tau+o(n)$, respectively, with high probability.
+
+If $\lim f\ne0$ use $U=n$, $\gamma=0$, $j=\lceil\rho\rceil$. The first bound precludes a threshold hit and then gives $M_n<\rho n$. If $f\to0$ from above and $\nu\le\gamma_0$, take $U=fn/2$, $\gamma=\nu$ and $j=m+1$. Then $M_\tau\le m\tau+o(U)$ precludes a hit and contradicts $M_n\ge mn+2U$.
+
+Otherwise choose $\gamma$ just below $z$ when $z>0$, or zero when $z=0$, and set $U=n/\lambda^\gamma$. Then $|f|n=o(U)$. The first bound with $j=m+1$ precludes a hit because $1-b\gamma\ge B\gamma$ and $\gamma$ can be taken sufficiently close to $z$. On the full walk the second bound with $j=m$ gives $M_n\le(m-1)n+o(n)<\rho n$. This proves Theorem 16.
+
+\section*{15. Terminal width from release times}
+
+Let $\alpha,c,\rho$ be as in Section 13 and put $g=\lceil\alpha n\rceil$. Pass to a subsequence on which $\rho-\lfloor\rho\rfloor$ converges, allowing limit one. Take any fixed integer translation $h=\lfloor\rho\rfloor+z$, write $H=\lim(h-\rho)$ and test $W_E\le n^{h+x}$ at fixed $0<x<1$. Put
+\[
+  e=\lceil(1-\alpha)c-x\rceil,\qquad T=1-\alpha,\qquad
+  p_j=\min(1,\alpha+(j+x)/c)\quad(0\le j\le e).
+\]
+Here $e\ge0$ and $p_e=1$. Choose $0\le s_1\le\cdots\le s_e\le T$, counting repetitions in $D(t)=|\{j:s_j\le t\}|$, and let $p(t)=p_{D(t)}$. Define
+\[
+ \Phi=\min\sum_{j=1}^e(1-s_j),\qquad
+ \int_{(u-\alpha)_+}^u p(t)\,dt\ge\alpha u\quad(0\le u\le1).       \qquad (27)
+\]
+The empty list is allowed. The objective is $\int_0^1D(t)\,dt$. It measures total row capacity sacrificed to store inactive counts. The integral measures how much work can have been completed by $u$ if at most fraction $p(t)$ have started by $t$ and each can use only $\alpha$ time in total.
+
+This is a finite optimization. Check the endpoints and the breakpoints $\alpha,s_j,s_j+\alpha$ of the piecewise linear difference in (27). On each ordering of these points the constraints are linear. Taking all jumps at zero is feasible. The feasible domain is compact by continuity in the jump locations. Always $\Phi\ge e\alpha$. Equality forces every jump to be at $T$ and holds exactly when $p_0\ge\max(\alpha,1-\alpha)$, by checking the breakpoints for that choice. We call this the flat case.
+
+\lead{Theorem 17.} If $H<\Phi$, reject the test. If $H>\Phi$, accept. When $H=\Phi=e\alpha$, set $\Delta=h-\rho-e\alpha$, tending to zero. Pass to a subsequence of fixed sign with extended limit $\nu=\lim(-\log|\Delta|)/\ell$, using infinity for zero. Set
+\[
+ v_*=(1-x)/(\alpha c),\qquad
+ v=\min(\nu,v_*)\ \text{for }\Delta>0,\qquad v=v_*\ \text{for }\Delta\le0 .
+\]
+For $\Delta<0$ and $\nu<v_*$ reject. For the other regular flat cases accept precisely when
+\[
+             c(1-2\alpha)_+(1+v)<x,\qquad
+             c(1-\alpha)(1+v)<x+e .                               \qquad (28)
+\]
+
+\lead{Scope of the decisions.} Use only regular tests. Omit integral ceiling arguments, $p_0=T$, ties $H=\Phi>e\alpha$, and at flat equality omit $\nu=v_*$ and equality in either comparison (28). In particular there is no decision here for a negative gap with $\nu=v_*$. Each stated decision holds eventually for its own fixed test. Take common subsequences for the finitely many relevant pairs $(z,e)$. Then
+\[
+          \lim(\log_n W_E-\rho)=\inf_{\text{regular successes}}(H+x).
+                                                                    \qquad (29)
+\]
+Indeed $0\le\Phi\le e\le\lceil(1-\alpha)c\rceil$, so sufficiently large positive translations always succeed at regular points, and negative ones fail. The density argument justifying (29) is given below.
+
+\subsection*{A joint estimate for tightness and retained precision}
+
+Suppose $w\le n^{h+x}$. Use a bounded number $R$ of segments with arbitrary deterministic cuts and fresh independent slopes uniform on $[1/4,3/4]$ on the positive-part changes in each segment. Denote the actual height by $H_i$ to distinguish it from the test integer $h$. Let $b_i$ be cumulative discrepancy from Section 6, closing the current segment at the time under consideration. At all segment endpoints together, mark last upcrossings as in Section 11. If $q_t$ counts marks at departure $t$, then
+\[
+                Q=\sum_t q_t=\sum_i(H_i(n)+b_i(n))\ge kg+\sum_i b_i(n).
+\]
+It is essential to count the entire final rank of each segment, even if it exceeds $g$.
+
+At a fixed departure take $s=n/\lambda^C$ with any fixed $C\ge0$, and $\log^+y=\log\max(1,y)$. Call $i$ accurate here if $b_i\le s$. For any subset $I$ of tight coordinates with preshoot ranks $r_i$, let $I_0$ be the accurate ones among them. Let $J$ be any disjoint set of accurate coordinates. For every fixed $\delta>0$, except with probability $n^{-\Omega(1)}$, simultaneously for all these choices,
+\[
+ \sum_{i\in I}\log(1+r_i)+
+ \sum_{i\in I_0}\log^+\frac{H_i}{\max(s,1+r_i)}
+ +\sum_{i\in J}\log^+\frac{H_i}{s}
+       \le (h+x+\delta)\lambda .                                 \qquad (30)
+\]
+
+\lead{Proof.} Fix the candidate state at this time. For one index in $J$ bin each segment endpoint rank including the truncated last by upper scales $L_j$ in $[0,s],(s,2s],(2s,4s],\ldots$. For a given pattern let $M_j=\max(s,\max_{l>j}L_l)$ with the empty maximum omitted. At the end of segment $j$, both the height and the ones minimum are within $O_R(M_j)$ of their target values. Indeed each future signed change is bounded in magnitude by the corresponding rank plus discrepancy, by domination and the sum of the two gaps.
+
+At the start of segment $j$ let $X,Y$ be target minus starting height and ones minimum respectively. Its ending rank $F_j$ and slope $u_j$ necessarily satisfy
+\[
+       |F_j-X|\le C_R M_j,\qquad |u_j F_j-Y|\le C_R M_j .
+\]
+The second follows from the two gaps and a floor error below one. Hence $|u_j X-Y|\le2C_R M_j$. For $L_j$ sufficiently large compared with $M_j$, $X\ge L_j/4$. Conditional on the earlier draws, this necessary interval has probability at most $C'_R M_j/\max(M_j,L_j)$, enlarging the constant to cover the remaining case. Iterate backwards. The factors telescope to $O_R(s/\max_j L_j)$, at most $O_R(\min(1,s/H_i))$ because $H_i\le\sum F_j$. At zero height the price factor is one.
+
+For $i\in I$, conditional on the history before the last draws, tightness at the target forces $r_i$ equal to the local height computed from the start and target. The conditional expectation of its indicator times $1+r_i$ is at most four, including at zero. If also $i\in I_0$, bin $\max(s,1+r_i)$ at an upper dyadic endpoint $L$ starting at $s$. Both signed changes during the last segment have magnitude $O(L)$ since the gaps sum to at most $s$. Integrate the weighted tightness first, retaining this necessary restriction on the starting state. Apply the preceding bin argument to the earlier segments with tolerance $L$ and the same final target. The last segment adds only $O(L)$ to the uncertainty. This gives $O_R(\min(1,L/H_i))$, trivial if there is no earlier segment since then $H_i=O(L)$. It cancels the extra factor of at most $2\max(1,H_i/L)$ for this index. This is a joint estimate for one coordinate.
+
+Within each segment the necessary intervals multiply across coordinates. Iterated conditional expectations thus bound the expectation of the exponential of the left side on the specified events by a constant to the power $k$ for each pattern. There are at most $O(1+\ell)$ scales per bin and $\exp(O_R(k\log(2+\ell)))=\exp(o(\lambda))$ choices altogether, including subsets. Markov and the state union give (30). The proof never conditions on arrival at a target. A mark chosen using future steps was covered as a tight event. This proves the estimate.
+
+\subsection*{From individual times to cumulative work}
+
+For a fixed finite list of applications of (30), all but $n^{1-\xi}$ departures satisfy them with probability at least $1-O(n^{-\xi})$ for some $\xi>0$, by expectation and Markov over times. Even $k$ marks on each failure total $o(n/\lambda^C)$ for every fixed $C$. Below, a polynomial failure bound means $O(n^{-\xi})$ for some positive $\xi$, possibly smaller at each finite step.
+
+For any fixed $0<v'<v_*$ write $U=n/\lambda^{v'}$ and
+\[
+       L_t=\sum_{\text{marks at }t}\log^+(U/(1+r_i)).
+\]
+Since each level is marked at most once per coordinate per segment, $\sum_t L_t=O(RkU)$ by comparison with the integral of $\log(U/y)$ from zero to $U$. Any $j$ selected marks contribute at least $j(\lambda-v'\ell)-L_t$ to (30). Since $x+\alpha c v'<1$ and $h\ell/\lambda\to\alpha c$, each extra mark above $h$ costs a fixed fraction of $\lambda$ in $L_t$ on a good step, for small enough $\delta$. Consequently, with polynomial failure bound,
+\[
+                      \sum_t(q_t-h)_+=o(U).                      \qquad (31)
+\]
+Here $k/\lambda\to0$. The tightness-only argument applies also to a suffix restarted at any specified state, uniformly in that start. A positive-probability suffix satisfying the bound needs at least $\sum_i(g-H_i(t))_+$ marks. Thus deterministically at every reachable state
+\[
+       \sum_i\min(H_i(t),g)\ge kg-h(n-t)-o(n),\qquad
+                       H_i(t)\ge g-(n-t).                        \qquad (32)
+\]
+The latter follows from unit growth.
+
+By (31) the total discrepancy at the horizon is $O(n)$ except with polynomially small probability. At an arbitrary prescribed departure insert one extra deterministic cut there, keeping the preceding law unchanged. The same bound through that departure follows since discrepancies are nonnegative. Markov over times gives this estimate outside polynomially few failures in the preceding sense. With $s=n/\lambda^{1-\epsilon}$ at most $O(\lambda^{1-\epsilon})=o(k)$ coordinates there fail the accuracy test in (30). More generally a total bound $O(n/\lambda^\gamma)$ for every fixed number of segments gives the same conclusion with $s=n/\lambda^{1+\gamma-\epsilon}$. This transfer uses only a fixed-time split, even if the original marks depend on the future.
+
+\subsection*{Why the release constraints are necessary}
+
+Use one segment and put $u_0=\lceil n/\lambda^\epsilon\rceil$ for small fixed $\epsilon>0$. At normalized departure $t$ let $p_n(t)$ be the fraction of coordinates with at least $u_0$ of their first $g$ marks completed, extending by constant values between grid points. This is nondecreasing. By time $\lfloor un\rfloor$ at least $kg-h(n-\lfloor un\rfloor)-o(n)$ of the first $g$ marks per coordinate combined must be complete by (31). A coordinate with $b'$ of these completed has occupied at least $(b'-u_0)_+$ departures of the preceding $g$ steps after reaching the threshold, since it takes at least this many steps after that first passage. Truncate at time zero. Summing and dividing by $kn$ gives
+\[
+             \int_{(u-\alpha)_+}^u p_n(t)\,dt\ge\alpha u-o(1)
+\]
+uniformly in $u$, using $u_0/n=o(1)$ and the grid error. By $T+o(1)$ every coordinate is above threshold by the remaining step count.
+
+An occupied coordinate has rank at least $u_0$, since last crossings cannot be undone before the endpoint. If accurate, it has $H_i\ge u_0-s$. For $1\le j\le e$ and small fixed $\zeta>0$, once $p_n(t)>p_{j-1}+\zeta$, retaining $h-j+1$ marks and the other occupied accurate indices in (30) would cost, after adding $L_t$ with $v'=\epsilon$ and dividing by $\lambda$,
+\[
+                h-j+1+c(p_n(t)-\alpha)-O_c(\epsilon)-o(1).
+\]
+Indeed an occupied idle index contributes at least $(1-2\epsilon)\ell-O(1)$. This beats $h+x+\delta$ with fixed margin for sufficiently small $\epsilon,\delta$. The deficits sum to $o(n\lambda)$, so only $o(n)$ such violations occur.
+
+Choose the first passages of $p_{j-1}+\zeta$ as jumps, with $\zeta<1-p_{e-1}$ when $e>0$. They occur by $T+o(1)$. The corresponding $p(t)+\zeta$ majorizes $p_n(t)$ up to endpoint conventions. Summing the caps $h-D(t)$ and using (31) above $h$ gives $\int D\le h-kg/n+o(1)$. Pass to limits of the jump times and then let $\zeta$ tend to zero. This proves $H\ge\Phi$. For $e=0$ use (31) directly. The same argument gives a cap $h-e$ on the last $g$ steps with total positive excess $o(n)$.
+
+\subsection*{Constructing a schedule with strict slack}
+
+Suppose $H>\Phi$. Advance each positive optimal jump by a small common amount, clipping at zero, keeping the objective below $H$. The inequalities (27) become strict at every interior $u$. For $u\le\alpha$ use $p_0>\alpha$. At a tight interior $u>\alpha$ there must be a jump in $(u-\alpha,u]$, since otherwise the difference would have negative right derivative. Advancing it strictly increases the integral. Near one the new final level is already one starting strictly before $T$. By compactness away from the endpoints one can decrease $x$ slightly to $x'$ of the same ceiling type, retaining the inequalities. This includes the empty list.
+
+Release cumulative fractions $p_j(x')$ of jobs at the jumps, including the initial group, rounding cumulative group sizes and times to integers. Use $h-D(t)$ rows, with time normalized as in (27). Give each job demand $b'=g+4(e+1)r$, $r=\lfloor\theta n/k\rfloor$, where $\theta>0$ is small enough for total work to fit by the strict margin. For release times $r_i^0$ in steps and row counts $R_t$, it suffices that
+\[
+        \sum_i (b'-(u-r_i^0)_+)_+\le\sum_{t=u}^{n-1} R_t
+                        \quad(0\le u\le n).                       \qquad (33)
+\]
+Indeed send capacity $b'$ from a source to each job, unit capacity from that job to each eligible time and capacity $R_t$ from each time to the sink. For any set of times on the source side of a cut, minimizing over job sides requires that the work left after using eligible times outside the set fit its rows. At fixed size the suffix is hardest. Its complement prefix offers the fewest eligible times to each job and its own rows are fewest by nonincrease. This proves sufficiency by integral flow. Explicitly, augment along residual paths by integer bottlenecks until none exists. The reachable side then realizes a cut of that flow value.
+
+Divide (33) by $kn$. Each job's possible earlier service is its elapsed eligible time capped at its demand. The sum of these capped times gives the preceding $\alpha$-window integral in (27) up to $o(1)$ after normalization. Thus interior cuts hold by the strict margins. Near zero the initial fraction exceeds $\alpha$ so the left side decreases faster than the right, starting with slack. Near one all jobs fit before the cut because the last jump was advanced. These arguments apply throughout fixed neighborhoods of both endpoints for large $n$.
+
+Aggregate each job's integral allocation per constant phase and repack that phase by wrapping. At most $2(e+1)$ pieces per job need rounding down to multiples of $r$, covered by the allowance. At phase $j$, at most $kp_j(x')+O(1)$ fields are open. Count $h-j$ active fields, padding among the open ones, and one of at most $1+n/r$ values per other field. Since $\log(n/r)=\ell+o(\ell)$ the phase exponent is at most $h-j+c(p_j(x')-\alpha)+o(1)\le h+x'+o(1)$. This proves sufficiency.
+
+\subsection*{When the last releases are as late as possible}
+
+Suppose $H=\Phi=e\alpha$. The first $n-g$ positions at $h$ rows and the last $g$ at $h-e$ rows give
+\[
+                   hn-eg-kg=\Delta n+O(k).
+\]
+We need precision below the $o(n)$ scale. For each fixed segment bound, with polynomial failure bound,
+\[
+                  Q\le hn-eg+O(n/\lambda^{v'})                  \qquad (34)
+\]
+for every fixed $0<v'<v_*$, further requiring $v'<\nu$ when $\Delta>0$. The base $v'=0$ always holds by (31), which also gives the claim directly for $e=0$.
+
+For $e>0$ assume (34) at $\gamma\ge0$ and take a slightly larger admissible $v'$. Subtracting $kg$ gives discrepancy $O(n/\lambda^\gamma)$ since $\Delta$ is nonpositive or $O(\lambda^{-\gamma})$. Insert a cut at each prescribed time as above. Use $s=n/\lambda^{1+\gamma-\epsilon}$ in (30) with only $o(k)$ inaccurate indices outside polynomially few departures. Put $U=n/\lambda^{v'}\ge s$ by taking $v'-\gamma<1-\epsilon$.
+
+After $n-g+\lceil U\rceil$ every height is at least $U$ by (32). Also, for any small fixed $\zeta>0$ at least fraction $\max(\alpha,1-\alpha)-\zeta$ of heights exceed some fixed small positive multiple of $n$. Call these macroscopic. Indeed at $y=t/n\ge1-\alpha-o(1)$ the truncated sum in (32) is at least $kn(\alpha y-o(1))$ and each summand at most $n\min(y,\alpha)+1$. Dividing gives fraction $\max(y,\alpha)$ up to arbitrarily small loss.
+
+If $h-e+1$ marks occur, select that many. Add $L_t$ as in (31). Each selected mark now costs at least $\lambda-v'\ell$. An accurate macroscopic selected mark costs $\lambda-O(1)$ by the middle term in (30). In particular when $1+r_i<s$, the augmented cost is at least $\log U+\log(H_i/s)\ge\log H_i$. Other accurate coordinates contribute $(1+\gamma-v'-\epsilon)\ell$ or more, with $(1+\gamma-\epsilon)\ell-O(1)$ for macroscopic ones. Relative to full prices $\lambda$ and $(1+\gamma)\ell$, at most $(1-\alpha+\zeta)k$ nonmacroscopic coordinates lose $v'\ell$ each. The $o(k)$ inaccurate ones cost only $O(\ell)$ each in additional loss. The normalized lower bound is
+\[
+ h-e+1+(1-\alpha)c(1+\gamma-v')-O_{c,\gamma,v'}(\epsilon+\zeta)-o(1).
+\]
+It beats $h+x$ by a fixed margin for sufficiently small increments and errors, since $1-e+(1-\alpha)c-x>0$. Without the joint term in (30) the loss on macroscopic marks could invalidate this comparison.
+
+The sum of deficits is $O(kU)=o(\lambda U)$, so $o(U)$ such departures occur. Use (31) above $h$ throughout. The first $\lceil U\rceil$ steps of the last phase lose at most $e\lceil U\rceil$ in the improved cap, proving (34) at $v'$. Increments smaller than a fixed positive constant depending on the ceiling gap suffice. Thus finitely many steps reach each fixed admissible exponent. The induction statement for every fixed segment bound allows one more cut in the preceding estimate at each step.
+
+If $\Delta<0$ and $\nu<v_*$ take $\nu<v'<v_*$. Then $|\Delta|n$ dominates $n/\lambda^{v'}$ and (34) contradicts $Q\ge kg$. In the remaining regular cases take $\gamma$ just below the test value $v$, or zero if $v=0$. Split once again for discrepancy at each departure. On a sufficiently short interval of constant relative length immediately before $n-g$, at least fraction $1-\alpha-\zeta$ of heights are macroscopic by (32) with cap $g$. If $h$ marks occur, the other macroscopic indices contribute at least $c(1-2\alpha)_+(1+\gamma)$ to normalized price up to arbitrarily small loss. Near $n$ all heights are macroscopic, so $h-e$ marks force idle price at least $c(1-\alpha)(1+\gamma)$ up to such losses. Mark costs can approach full price on both intervals by using the deficit estimate with an arbitrarily small fixed positive exponent, outside $o(n)$ departures. A strict reversal of either comparison in (28) therefore loses a row on all but $o(n)$ steps of one such interval. By (31) before the final phase and the previously proved aggregate cap $h-e$ in it, this linear loss cannot fit the $o(n)$ total slack. This proves necessity.
+
+\subsection*{Construction at flat equality}
+
+Suppose the strict tests accept. For $\Delta>0$ and $\nu<v_*$ take $\gamma>\nu$ sufficiently close that (28) holds with $\gamma$. Then slack dominates $U=\lfloor n/\lambda^\gamma\rfloor$. In every other affirmative regular flat case take $\gamma>v_*$ sufficiently close that (28) holds with $\gamma$, requiring also $\gamma<\nu$ if $\Delta<0$. Add one extra row on the first $U$ positions. Any shortage is $o(U)$. In either case the resulting slack covers $6kr$ for $r=\lfloor U/(100k)\rfloor$.
+
+Use phases $n-g,g$ with $h,h-e$ ordinary rows. In the first use $N=\max(h,\lceil h(n-g)/g\rceil)$ jobs with nearly equal integer lengths summing to $h(n-g)$. These lengths are macroscopic and at most $\min(g,n-g)$. Give $h$ distinct jobs the first $U$ positions. For $\alpha<1/2$, even a job still untouched fits in $n-g-U$ since $g<n-g-U$ eventually. Otherwise $N=h$, including at $\alpha=1/2$. Wrap the residual lengths in the remaining first phase. If using the extra row, serve a distinct additional job on it, possible since $N/k\to\max(\alpha,1-\alpha)<1$.
+
+In the last phase reserve a whole row for each never-started job, leaving its $g$ positions exact. Complete each previously served job to $g+6r$ positions. Every remaining length fits $g$ since at least $U$ was served. Total demand fits by the slack, so the whole-row reservations also fit. Wrap the remaining demands, rounding down after every piece of a previously served job. There are at most five such pieces per job, including the first $U$ positions and two possible split phases.
+
+With an extra row the initial exponent is at most $h+1-\alpha c\gamma+o(1)<h+x$ since all active ranges have length at most $U+1$. Without it the cost is at most $h+o(1)$. For the rest of the first phase padding to $h$ active fields leaves at most $N+1-h$ saved fields. Since $\log(n/r)=(1+\gamma)\ell+o(\ell)$ the overhead is at most $c(1-2\alpha)_+(1+\gamma)+o(1)$. In the last phase the overhead above $h-e$ is at most $c(1-\alpha)(1+\gamma)+o(1)$. Both pass (28).
+
+\subsection*{Bracketing the exponent}
+
+On an interval with $e$ constant the optimum $\Phi$ strictly decreases when $x$ increases if the original value exceeds $e\alpha$. Indeed an optimizer then has a jump $s<T$. Select the last among jumps tied there. A small increase of $x$ raises every level below one. One can now delay this jump slightly, preserving (27). Otherwise take violating window ends for delays tending to zero. Their limit belongs to $[s,s+\alpha]$, is below one, and is bounded away from zero because $p_0>\alpha$. At this limit the raised window must be tight. If it contained positive measure below level one before raising, its integral strictly increased. If it was entirely at one it is strict at every interior end. Both alternatives contradict tightness. Delaying the jump decreases the objective.
+
+Thus nonflat ties are isolated within each ceiling interval. On a flat portion the omitted equality tests remove only finitely many points by their piecewise linear formulas. Regular tests are dense. Actual feasibility is monotone in the exponent. Strict tests above and below the infimum therefore squeeze the limiting exponent, proving (29) and Theorem 17.
+
+\subsection*{Reduction to one third}
+
+At $\alpha=1/3$, $c=3a$, a flat equality gives $\Delta=h-(k+e)/3=0$ eventually by integrality. Flatness at regular tests is $x>a$. For $e=0$ the more restrictive comparison in (28) gives $3x>2+2a$. For $e=1$ the first comparison gives $2x>1+a$ and implies the second since $x<1$. These cover $d=0$ at zero balance.
+
+When $d=\lceil a-x\rceil>0$, take $u=2/3$ in (27). The average occupancy on the middle third is at least $2/3$. Since $p(t)\le1/3+(D(t)+x)/(3a)$ the mean row loss there is at least $a-x$, and it is $e$ on the last third. Hence $3\Phi\ge e+a-x>e+d-1$. Conversely place $d$ jumps at $1/3$ and the rest at $2/3$. The occupancies strictly exceed $1/3$ and $2/3$ on the first two thirds and equal one on the last. The window surplus is piecewise linear and strictly positive at both interior breakpoints. Thus the first group of jumps can be delayed slightly, as the affected windows stay away from zero and one. This gives $3\Phi<e+d$. Comparing with the integer $3h-k$ proves exactly the remaining sign rules, including acceptance at $Z=0,d>0$. This completes Theorem 15.
+
+\section*{16. A tie with opposite decisions}
+
+Why does the regularity convention matter? At the negative approach-rate equality even matching dimensions and limiting parameters can give opposite answers for the tested width. This example leaves the exponent formula intact.
+
+\lead{Status.} The example was found during the review of Theorem 17. Unlike Theorems 13 to 17, it has not been re-derived by a separate reviewer. No theorem in this paper depends on it.
+
+Take $\alpha=\sqrt2-1$, $x=4/5$, $c_0=1/(5\alpha)$. Define positive integers by
+\[
+ p_j+k_j\sqrt2=(1+\sqrt2)(3+2\sqrt2)^j,\qquad h_j=p_j-k_j .
+\]
+Since $p_j^2-2k_j^2=-1$, we have $h_j=\lfloor\alpha k_j\rfloor$ and $\Delta_j=h_j-\alpha k_j=-1/(p_j+\sqrt2\,k_j)$. For any fixed $c'$ near $c_0$ take
+\[
+                   n_j(c')=\lceil\exp(k_j\log k_j/c')\rceil .
+\]
+Then $\lambda\sim k_j\log k_j/c'$, $\ell\sim\log k_j$, so $k_j\ell/\lambda\to c'$ and $-\log|\Delta_j|/\ell\to1$. At $c_0$ we have $e=\Phi=H=0$ and $\nu=v_*=1$. Both precision comparisons have strict slack because $2(1-\alpha)c_0=2\sqrt2/5<4/5$. These margins persist locally.
+
+For fixed $c'<c_0$ sufficiently close, $v_*>1$. Taking $1<v'<v_*$ in (31) gives $Q\le h_j n+o(n/\lambda^{v'})$. Yet $k_j g-h_j n\ge n/(p_j+\sqrt2\,k_j)$ dominates that error, so the width fails eventually. For fixed $c'>c_0$ sufficiently close, $v_*<1$. Choose $v_*<\gamma<1$ near one. Then $|\Delta_j|n=o(n/\lambda^\gamma)$. The extra initial row of the flat construction covers this shortage at cost $h_j+1-\alpha c'\gamma+o(1)<h_j+x$, with the other prices strictly admissible. The width succeeds eventually.
+
+Choose constants $c_l^-<c_0<c_l^+$ tending to $c_0$. For each $l$ choose the same increasing index $j_l$ on both sides sufficiently large that both decisions hold and the two limiting ratios for each sign are within $1/l$ of their limits for those constants. The resulting sequences have identical dimensions and integer translations, the same limiting $c_0,H,\nu$ and negative sign, but opposite decisions at $n^{h_{j_l}+4/5}$. Every sufficiently small fixed decrease of $x$ fails on both sequences by (31), and every sufficiently small fixed increase succeeds on both by the extra row. Hence the limiting offset is $4/5$ in both cases. Resolving the sign at this tie needs finer information than those limits.

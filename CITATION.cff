@@ -5,7 +5,7 @@ type: software
 authors:
   - name: "dIHlHIb"
 license: MIT
-version: "1.0.0"
+version: "2.0.0"
 keywords:
   - "deterministic streaming"
   - "approximate counting"
@@ -17,4 +17,4 @@ preferred-citation:
     - name: "dIHlHIb"
   year: 2026
   license: CC-BY-4.0
-  notes: "Research manuscript dated 24 December 2026."
+  notes: "Version 2 of the research manuscript, 24 December 2026."

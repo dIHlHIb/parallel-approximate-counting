@@ -1,0 +1,204 @@
+\section*{Part III. Three remaining regimes}
+
+Wang's rectangle method [1] and the clocked tracking problem studied by He and Yu [4] are the starting points. Theorem 12 of [4] gives the deterministic bit order for tracking in fixed dimension at error fractions at most $1/16$. The schedules below again use McNaughton's rule [5], and Section 15 uses the standard cut criterion for integral flows. Parts I and II give the terminal transition, the growing-dimension estimates, and the odd-dimensional signed bound. Here we close three gaps in those results. Each concerns the price of one additional simultaneous count. In fixed dimension the price can be a fractional power of $n$. In intermediate dimension it survives even after subtracting the leading term of log width.
+
+\section*{11. Tracking in fixed dimension}
+
+\lead{Theorem 13.} Fix $k$ and $0<\alpha_i\le1$ with $m=\sum_i\alpha_i$ an integer in $[1,k-1]$. Put $q=k-m$. For binary letters and real answers of error at most $(1-\alpha_i)t/2$ on every coordinate at every time $t$,
+\[
+                    W_A=\Theta\left(n^{m+2q/(m+1+2q)}\right).
+\]
+Constants may depend on the entire fixed vector. At $\alpha_i=1/3$ and $k=3$ this is $n^{5/3}$ up to constants. In contrast to Theorem 1, no logarithm occurs even at $m=1$. For nonintegral sums Section 8 and the terminal lower bound already agree. Exact counting in every coordinate requires $(n+1)^k$ states. Zero gains may first be removed.
+
+\subsection*{Two stages of rounding}
+
+Write $p=(m+2q)/(m+1+2q)$ and $P=\lfloor n^p\rfloor$. Thus $1/2<p<1$ and
+\[
+                  P^{m+1}\asymp n^m(n/P)^{2q}.                 \qquad (19)
+\]
+For a retained lower endpoint $v_i$ keep the count in $[v_i,v_i+t-G_i]$ with a deterministic guaranteed gain $G_i$. On a served bit add it to $v_i$ and one to $G_i$. Ignoring a bit leaves both unchanged. Rounding down to a multiple of $r$ costs at most $r-1$ gain. Whenever $G_i\ge\alpha_i t$, output $v_i+(1-\alpha_i)t/2$. The clock specifies the service and gain budgets. Exact coordinates always use a whole row and incur no rounding.
+
+Choose an integer $M\ge12k$ with $M\ge6/(1-\alpha_i)$ for each inexact coordinate. Use the prefix schedule of Section 8 until the first complete boundary $P'\ge P$, counting exactly through $M^2$. At a boundary $t$ an inexact coordinate has reserve $t/M$ beyond $\alpha_i t$. Indeed take $b=\lfloor t/M\rfloor$, $r=\lfloor b/M\rfloor$ and serve $\lceil\alpha_i b\rceil+5r$ bits of it in the next block. This fits $b$ and the total fits $m+1$ rows. Wrapping by Lemma 8 uses at most two pieces per job, processed in chronological order. Round at the start and after each piece. The net gain is at least $\alpha_i b+2r\ge\alpha_i b+b/M$ and even partway through, $3r+\alpha_i b\le b\le t/M$. An idle endpoint has $1+(t+b)/r=O_M(1)$ possible values as an upper bound. Since $P'\le2P$ eventually, width so far is $O(P^{m+1})$.
+
+Now take $b=\lfloor P/(4M)\rfloor$, $r=\lfloor b^2/(100n)\rfloor$. Both diverge. Serve $\lfloor\alpha_i b\rfloor$ positions per block on $m$ rows. Round at the switch and after each piece. Against the linear target, a partial block, integer lengths and all roundings together lose at most
+\[
+                 b+(1+n/b)+(3+2n/b)r\le P/M
+\]
+eventually since $n/b=o(b)$. The switch reserve pays this sum once. Width is $O(n^m(n/r)^q)=O(P^{m+1})$ by (19). For the finitely many smaller horizons count exactly.
+
+\subsection*{A stopped walk}
+
+Suppose along a subsequence there is width $w=o(P^{m+1})$. Use the global slopes $p_i$ and fresh local slopes $u_i$ of Section 8 with the same inward bias. On positive parts of changes in the two minima use the path rule of Section 6. Choose a common random calendar independent of the slope seeds. Put $L=\lceil10P/\min_i\alpha_i\rceil$. After an incoming step, when the segment age first reaches $L$ and at each subsequent age, cut with independent probability $1/L$, forcing a cut at $2L$. Close the segment after the incoming step and start afresh before the next departure. The walk does not see future coins.
+
+Let $M_t$ be the sum of ranks at closed endpoints and at the current endpoint, over all coordinates. Let $E_t$ sum the corresponding discrepancies $D=F-(h-h^0)$ from Section 6. Both totals are unchanged by a cut. Telescoping and tracking give
+\[
+             M_t-mt=\sum_i(h_i(t)-\alpha_i t)+E_t\ge0.           \qquad (20)
+\]
+Stop when this reaches $P$ or at $n$, at time $\tau$. Through the stop it is at most $P+k$ since one step raises each rank by at most one. A segment of age at least $L$ gains true height at least $\alpha_i L-P-k\ge8P$ in each coordinate, by subtracting the starting surplus in (20). The bias bound in Section 8 gives, throughout this prefix,
+\[
+            |a_i(t)-p_i h_i(t)|\le2L+2(P+k)+1+n/L=O(P).
+\]
+Indeed a nonnegative height change directs the bias against the old error, with overshoot bounded by the segment length. A negative change has magnitude at most $D$. Inequality (12) adds at most $D+1$ at each segment.
+
+Close at the stop. In each segment and coordinate mark the last upcrossing of each level below the ending rank. Each mark is tight at departure and its rank equals the local height. There are $M_\tau$ marks, even with drops. We bound their total positive excess above $m$ per step. Marks may depend on the future. Probability products below always concern necessary conditions at a fixed candidate state, before conditioning on arrival or survival.
+
+\subsection*{A new mark also tests the preceding slope}
+
+Put $\theta=1/(100k)$. Ignore the first $\theta P$ departures. In the rest of the first segment, $m+1$ specified tight coordinates at a fixed target cost $O(t^{-m-1})$ in probability at time $t$, since $h_i\ge\alpha_i t$. Summing over times, subsets and states gives expected excess $O_\theta(w/P^m)=o(P)$ there.
+
+In a later segment starting at $s$, discard marks in coordinate $i$ whose preshoot rank $r$ satisfies
+\[
+                  r<\max\{5,\theta D_i^-,\theta P(P/s)^2\},
+\]
+where $D_i^-$ is the preceding segment's endpoint discrepancy. Because each rank is marked once per segment, these discards number at most
+$6k(1+n/L)+\theta(P+k)+2k\theta P$. The discrepancies are disjoint contributions to $E_\tau$, and the $j$th positive start is at least $jL$. Together with the initial omissions this costs less than $P/4$ eventually.
+
+Fix the calendar, departure $t$, target state, $m+1$ indices and bins $R\le r<2R$ with $R$ a power of two, one per chosen index. In one index, current tightness costs at most $16/R$ given the past before the latest draws and the global slopes. Both entries of the reference point are positive since $r\ge5$ and $1/4\le u_i\le3/4$. Hence both signed changes are positive and sum to $r$. Write $a_0,h_0$ at the start of the preceding segment. That segment was complete. Its slope $u^-$ must obey
+\[
+ h(t)-h_0\ge8P,\qquad
+ |a(t)-a_0-u^-(h(t)-h_0)|\le 1+2R/\theta+2R.
+\]
+This follows from (12), $D^-\le r/\theta$, and the current changes. It costs $O_\theta(R/P)$ given the history before those preceding draws. Finally the global restriction costs $O(P/t)$ by $h(t)\ge\alpha_i t$. Integrate in the order just given, multiplying across coordinates within each group of draws. The product per index is $O_\theta(1/t)$.
+
+There are $O_\theta(1+\log(t/P))$ bins per index by $r\le2L$ and the discard rule. Thus on $2^jP\le t<2^{j+1}P$ the expected excess of retained marks is
+\[
+           O_\theta\left((w/P^m)2^{-jm}(1+j)^{m+1}\right).
+\]
+This is summable even for $m=1$. By Markov, with probability tending to one the total positive excess of all marks is below $P/2$. A threshold hit in (20) is then impossible. On the resulting full walk, $M_n\ge mn$ implies that fewer than $P/2$ departures carry fewer than $m$ marks.
+
+\subsection*{Precision late in the walk}
+
+With probability tending to one at least $c_0 n$ departures, for some $c_0>0$, occur at $t\ge n/2$ with post-cut age at least $L$ in the untruncated calendar. After the first cut past $n/2$ at least $\lfloor n/(8L)\rfloor$ full segments fit eventually. Each independently has probability bounded below of length at least $3L/2$, and supplies at least $L/2-1$ such departures in that event. The variance of their successful count is at most its diverging mean.
+
+Before an eligible coin both the pre-cut discrepancy and reaching that time through the stop are known. With probability at least $1/L$ it is sampled by a cut, and sampled discrepancies total at most $E_\tau\le P+k$. Thus the expected sum of discrepancies on retained departures of age at least $L$ before stopping is at most $L(P+k)$. For sufficiently large fixed $C_0$, Markov gives probability at least $3/4$ that fewer than $c_0 n/2$ of them have any discrepancy above $d=C_0P^2/n$. Intersecting with the preceding events gives $\Omega(n)$ expected late departures of the stated age, with at least $m$ marks and all discrepancies at most $d$.
+
+At each such fixed target and calendar, local heights are at least $8P$. Given the global slopes and history before the current draws, the $m$ chosen tight coordinates cost $O(1/P)$ each. The others cost $O(d/P)$ each by $F-h'\le D$ and the interval bound in Section 6, since $d\to\infty$. Integrating the global restrictions costs $O(P/n)$ per coordinate. Taking the union over subsets and targets bounds the probability at each time by
+\[
+ O\left(w(P/n)^k P^{-m}(d/P)^q\right)
+     =O\left(wP^{2q}/n^{m+2q}\right)=o(1)
+\]
+by (19). This contradicts the expected count and proves Theorem 13.
+
+\section*{12. An even number of nonnegative balances}
+
+\lead{Theorem 14.} In the strict model of Section 9, for each fixed $m\ge1$,
+\[
+                 W_+(n,2m)=\Theta_m(n^{2m(m+1)/(2m+1)}).
+\]
+Each simultaneous update is in $\{-1,0,1\}^{2m}$, balances start at zero and stay nonnegative, and estimates are required only at the end with error $n/3$. The first three powers are $4/3,12/5,24/7$.
+
+Set $H=n/3$, $A=2H$, $B=\lfloor n/10\rfloor$ and $T=\lfloor n^{2m/(2m+1)}\rfloor$. In particular $T^{2m+1}\sim n^{2m}$. All estimates in this section allow constants depending on $m$.
+
+\subsection*{Choose which count to drop on the crossing letter}
+
+Put $a=\lfloor A\rfloor$. Leave $m-1$ coordinates alone through time $a$. On the others count deficits from all pluses by adding $1-x_i$. As soon as one or more deficits reach or exceed $T$, retire the least such index and save its identity and a crossing flag. Count the other $m$ deficits exactly through $a$. If there was no crossing, retire a fixed index at $a$ with the opposite flag. A simultaneous crossing needs no extra layer since the transition sees the whole letter. No crossing time is retained.
+
+At $a+T$ the retired balance lies in $[0,a]$ if it crossed, since its deficit cannot decrease. Otherwise it lies in $[a-2T,a+T]$, of diameter $3T\le a$ eventually. Count its subsequent signed changes exactly. For the originally untouched coordinates use $[0,a]$ at $a$ and count from there.
+
+Convert each surviving deficit at $a$ to the shifted sum of $1+x_i$ by subtracting it from $2a$. Round down to a multiple of $r=\lfloor T/(2m)\rfloor$. In the next $T$ positions assign each survivor a disjoint piece of $2r$ positions. Add its shifted updates to its endpoint and round down again. Its final diameter is at most $2(n-a-2r)+2(r-1)\le A$. Decode by midpoints, subtracting $n$ for shifted sums. Before a crossing we need at most $T^{m+1}$ states. Subsequently at most $m$ exact fields and $m$ saved fields coexist, each saved field having $O_m(n/T)$ values. Thus the peak is $O_m(T^{m+1}+n^m+n^{2m}/T^m)=O_m(T^{m+1})$. For small horizons count exactly.
+
+\subsection*{Paths respecting legality}
+
+Suppose $d_n=w/T^{m+1}\to0$ along a subsequence. Restrict to signs. At every state at time $j$ take $a_i,z_i$ to be the positive and negative count minima over \emph{all} legal sign histories there. Thus $a_i\ge j/2$ and $h_i=a_i+z_i\le j$. Since the balance is twice the positive count minus time, $h_i(n)\ge A$. Appending only pluses implies $h_i(j)\ge j-H$ everywhere.
+
+In one coordinate, starting at $t$, choose an integer cap $c\ge z(t)$, pivot $P\ge t$ and slope $0\le b\le1/8$. Take the least dominating rank on
+\[
+       (r-f(r),c+f(r)),\qquad f(r)=\lfloor b(r-P)_+\rfloor .
+\]
+It starts at $a(t)$. As before, take the next edge at equality (tightness $I=1$) and otherwise increase a slack component, with deterministic ties. Force a plus when $a(j)=j/2$. Thus all joint letters are legal for all witnesses. Even on a flat path the second component cannot overflow, since one never chooses a minus when it is full.
+
+The ordinary inequality $r(j+1)\le r(j)+I(j)$ can fail only under an override. Call such a failure a free rise. For an override $j$ is even. The first index supplying $j/2+1$ positives is
+\[
+       1+\lfloor j/2+\frac b{1-b}(j/2-P)_+\rfloor ,
+\]
+by solving $r-b(r-P)_+>j/2$. Its maximum with the old rank covers the negative entry too. Thus $r(j)\le j$ by induction, and at a free endpoint $s=j+1$,
+\[
+               r(s)\le s/2+2+2b(s/2-P)_+.                       \qquad (21)
+\]
+Always $a\le r$, $z\le c+f(r)$ and $h\le c+r$. In particular terminal rank is at least $A-c$.
+
+At a fixed target, tightness requires $r=h-c$ and $z=c+f(h-c)$. Given the slope, at most two integer caps can work, because the unrounded expression grows by at least $7/8$ per unit of cap. Given the cap and a slope uniform on $[\beta/2,\beta]$, the probability is at most $2/(\beta(h-c-P))$ if the denominator is positive. Use one bound per coordinate. Multiply only across independent coordinates at a specified target, then sum over targets. For data-dependent choices among finitely many pivot assignments, sample all seeds in advance and take a union over assignments.
+
+\subsection*{Stability of the two groups}
+
+Consider binary charges $u_i(j)$ with total excess $\sum_j(\sum_i u_i(j)-m)_+=o(n)$. Suppose each coordinate has a release $s_i$ with
+\[
+               \sum_{s_i\le j<n}u_i(j)\ge A-s_i/2-o(n).          \qquad (22)
+\]
+Along a subsequence, up to $o(n)$ changes, $m$ coordinates charge throughout $[0,A)$ and the rest throughout $[A,n)$. Their releases divided by $n$ converge respectively to zero and $2/3$.
+
+Indeed take limits of normalized releases and uniformly convergent subsequences of normalized cumulative charges, interpolated linearly. The latter are 1-Lipschitz. Their limiting densities lie in $[0,1]$ and sum to at most $m$ almost everywhere by the interval excess bounds. A limiting release $y$ satisfies $y\le2/3$ by (22). The least integral against $(4/3-x)^{-1}$ is attained uniquely up to null sets by charging on $[y,2/3+y/2]$. To see this, subtract the weight at the right endpoint on $[y,1]$ and compare signs against the interval indicator. Earlier mass adds positive cost. Each minimum equals $\log2$, so the $2m$ minima exhaust the available $m\log4$. Exactly $m$ intervals must begin at zero to cover a small initial interval. They end at $2/3$, forcing the rest to begin there. Convergence of mass inside and outside each interval gives the asserted binary changes.
+
+We will apply this fact even with an abstract past. Say a vertex at $t$ has a certificate if there are binary past charges with
+\[
+ z_i(t)\le\eta t,\quad \sum_{j<t}(\sum_i u_i(j)-m)_+\le\eta t,\quad
+ a_i(t)\le\eta t+\max_{0\le s\le t}\{s/2+\sum_{s\le j<t}u_i(j)\}.
+                                                                    \qquad (23)
+\]
+Count actual tightness after $t$. If there is a free rise in this continuation, always use its last endpoint as release. Otherwise use a maximizing past index in (23), or zero when starting from scratch. Then (21), the initial rank and the terminal requirement imply (22) when caps are $o(n)$ and slopes and $\eta$ tend to zero.
+
+\subsection*{Identifying the early coordinates before tilting}
+
+Choose $0<\delta<1/(100(m+1))$ and
+$\eta=\max(T^{-1/4},d_n^{1/(2m+8)})$. Thus $\eta\to0$, $\eta^2T\to\infty$ and $d_n=o(\eta^{m+4})$. We claim that at every certified vertex at $T\le t\le B$, eventually at least $m$ positive minima are high, meaning $a_i(t)\ge(1-\delta)t$.
+
+There cannot be $m+1$ even at the weaker threshold $(1-2\delta)t$. The maximizing index in (23) would be at most $(4\delta+2\eta)t$, so each would require at least $(1-4\delta-2\eta)t$ charges. This contradicts the total budget. Along consecutive certified times with $m$ high indices, the set stays fixed. A newcomer would have exceeded the weaker threshold one step earlier by the edge inequality.
+
+Suppose there is failure. In each failing program take the latest failing time $t$ and a certified witness there. Give each coordinate cap $z_i(t)$ plus an independent integer uniform from $\lceil\eta t\rceil$ to $\lfloor2\eta t\rfloor$. If $t/n$ stays bounded below, use flat slopes. Expected continuation excess is $O_m(nw/(\eta t)^{m+1})=o(n)$. Take a realization of this order. Stability identifies $m$ early indices. None has a free rise in the continuation, which would give a macroscopic release. Since their remaining charges are at most $A-t+o(n)$ each, terminal demand implies $a_i(t)\ge t-o(n)$, a contradiction.
+
+It remains to treat $t=o(n)$. Put $p=100t<B$ eventually. For each possible $m$-set $E$ use pivot $p$ on $E$ and $H$ on the others. Use independent slopes in $[\beta/2,\beta]$ with $\beta=\eta/100$. Couple the choices by identical seeds. All paths agree through $p$. With $X(j)=(\sum_i I_i(j)-m)_+$ and $K=w/(\eta t)^{m+1}=o(\eta^3)$,
+\[
+ \mathop{\text{E}} X(j)=O_m(K)\quad(t\le j<8p),\qquad
+ \mathop{\text{E}} X(j)=O_m(Kt/j)\quad(8p\le j<n).
+\]
+For the second estimate a tight set of $m+1$ contains an index in $E$ with $h_i-c_i-p\ge j/2-3\eta t-p\ge j/4$. Use the slope bound there and the cap bound elsewhere. Simultaneously for all choices one can achieve
+\[
+ \sum_{t\le j<u}X(j)\le\eta u/4\quad(p\le u\le n),\qquad
+ \sum_{B\le j<n}X(j)\le\eta t .                                   \qquad (24)
+\]
+Indeed through $\min(n,2^{l+1}p)$ the expectation is $O_m(Kt(1+l))$. Compare with $\eta 2^lp/4$ by Markov and sum over $l\ge0$. From $B$ onward the expectation is $O_m(Kt)$, so the finite union still has vanishing failure probability.
+
+Every reached vertex for $p\le u\le B$ is certified by concatenation. Negative minima are at most $3\eta t+\beta u$. The excess is at most $\eta t+\eta u/4$. The last free endpoint or the old certificate gives the last inequality in (23) with error at most $\eta t+2+\beta u$. Each fits $\eta u$. By latest failure choose as $E$ the $m$ high indices at $p$. They stay high through $B$. By stability they are exactly the limiting early group, since being high at $B$ needs linearly many earlier charges. Consequently they have no free rise after $B$ and every late index has a last free endpoint $s_i=A+o(n)$.
+
+\lead{A sharper suffix count.} For any cutoff $b_0$ after which there is no early free rise and before all late last free endpoints, suppose the late pivots are $H$. At those endpoints (21) bounds rank by $s_i/2+2+\beta(s_i-A)_+$. Comparing remaining demand with $n-s_i$ gives
+\[
+ (1/2-\beta)(s_i-A)_+\le c_i+2,\qquad
+ \sum_{j\ge s_i} I_i(j)\ge H+(A-s_i)_+/2-O(c_i+1).
+\]
+Each early index needs $A-c_i-r_i(b_0)$ charges after the cutoff. The baselines cancel by $m(A-b_0)+mH=m(n-b_0)$, giving
+\[
+ \sum_{i\in E}(b_0-r_i(b_0))+\frac12\sum_{i\notin E}(A-s_i)_+
+       \le O_m(1+\max_i c_i)+\sum_{j\ge b_0}X(j).                 \qquad (25)
+\]
+At $b_0=B$ this forces each early rank to be at least $B-O_m(1+\eta t)$ by (24). From $t$ to $p$ flatness gives at most unit rises even on overrides. From $p$ to $B$ high positive minima prevent overrides. Hence $a_i(t)=r_i(t)\ge t-O_m(1+\eta t)$ on $E$, contradicting failure. This proves the claim.
+
+\subsection*{A fixed tilt and the final packing}
+
+Start at zero with independent integer caps uniform in $[T,2T]$. The early pivot is now $B$, the late pivot $H$. Up to $B$ the path is flat for every choice. Expected excess through $B$ is $O_m(nd_n)=o(\eta B)$ and $2T=o(\eta B)$. The last free endpoint gives (23) with additive error two. Thus with probability tending to one we can select the high set $E$ at $B$. Total excess is $o(n)$ with probability tending to one for every assignment by the same cap estimate.
+
+There exist $\beta_0,\epsilon_0>0$ and $N$ such that whenever $n\ge N$, all caps are at most $\epsilon_0 n$, slopes at most $\beta_0$, excess at most $\epsilon_0 n$ and $E$ is high at $B$, no early free rise occurs after $B$ and every late last free endpoint lies within $n/30$ of $A$. Otherwise take violations with both small parameters tending to zero and $n\to\infty$. Apply (22) and stability. High minima at $B$ force linearly many earlier charges by (21), so the early group is $E$. This contradicts either violation.
+
+Fix $0<\beta<\min(\beta_0,1/30)$ independent of $n$, with slopes uniform on $[\beta/2,\beta]$. Set $B'=\lfloor n/2\rfloor$. For $j\ge B'$, each early $h_i-c_i-B\ge j/2-2T-B\ge n/10$ eventually. Using one slope and $m$ caps at a fixed target bounds expected excess from $B'$ by $O_{m,\beta}(w/T^m)=o(T)$. Apply (25) at $B'$. With probability tending to one every late release is $A+O_m(T)$ and every early rank at $B'$ is $B'-O_m(T)$. Thus at $9n/10\le j<n$,
+\[
+ j-H-c_i\le r_i(j)\le j-H+O_m(T)\quad(i\notin E),\qquad
+ r_i(j)\le A+O_m(T)\quad(i\in E).
+\]
+The late bounds follow from unit rises after release and terminal demand. For an early index subtract from the available suffix charges the $mH-O_m(T)$ late charges and at least $A-B'-O_m(T)$ for each other early index.
+
+\lead{Why a high rank represents real height.} Fix such a $j$. Restart one early coordinate $i$ on an ordinary positive-part path of fresh independent slope uniform on $[1/4,3/4]$, keeping all other paths. Continue taking minima over all legal sign histories, including newly merging ones. At $j$ all negative minima are at most $2T+\beta n$. If their witnesses can be extended through time $v\ge j$, then $z_l(v)\le2T+\beta n+v-j$ for every $l$. Since $h_l(v)\ge v-H$,
+\[
+                   a_l(v)\ge j-H-2T-\beta n>n/2 .
+\]
+The hypothesis holds at $j$. Every joint sign is therefore legal for all reaching histories and the witnesses extend by induction.
+
+On any modified suffix the late indices still need at least $m(n-j)-O_m(T)$ tight charges by their ranks at $j$. The fresh rank ends at least $A-h_i(j)$. If this exceeds a sufficiently large constant times $T$, at least $T$ fresh last upcrossings at ranks at least $T$ must coincide with all late coordinates tight. This holds for every fresh slope. At a fixed candidate integrate the fresh restriction first given all original draws, at cost $O(1/T)$. Each old late restriction costs $O_\beta(1/n)$ since $h_l(v)-c_l-H\ge v-2H-2T$. Sum over states, times and the bounded choices of indices. Expected coincidences are at most
+\[
+ O_{m,\beta}(nw/(Tn^m))=O_{m,\beta}(d_n T(T/n)^{m-1})=o(T).
+\]
+Hence the probability of low early height on a structurally good path tends to zero uniformly for each fixed $j$. We need no simultaneous bound over times.
+
+Average over the last tenth of departures. On good original paths all late indices are tight except on $O_m(T)$ departures, by their terminal demand. Thus some deterministic time has probability at least $1/2$ of simultaneous late tightness and $h_i\ge A-O_m(T)$ on all early indices with the rank bounds. At a fixed candidate each late restriction costs $O_\beta(1/n)$. For each early coordinate the domination gaps sum to $c_i+r_i-h_i=O_m(T)$. Consequently $|z_i-c_i-b_i(h_i-c_i-B)|=O_m(T)$, with coefficient of $b_i$ of order $n$. Conditional on its cap this costs $O_{m,\beta}(T/n)$. Multiply before taking the union over states and partitions to get
+\[
+            1/2\le O_{m,\beta}(wT^m/n^{2m})=o(1).
+\]
+The contradiction proves Theorem 14.
