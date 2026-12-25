@@ -1,3 +1,5 @@
+**25 December 2026.** The README now states the ranges of the tolerance change ($v\ge0$) and of the gains (at most one, and below one for a common gain) that the theorems assume. No theorem changed.
+
 # Lean addition · 25 December 2026
 
 * Added `lean/Width.lean` and `lean/Checks.lean` with a proof of the two-stream answer at the start of Part I, and `STATUS.md`, `check.sh` and `lean/AXIOMS.txt`. The papers, programs, data and the seven older Lean files are unchanged.

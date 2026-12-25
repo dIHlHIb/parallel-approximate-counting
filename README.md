@@ -19,7 +19,7 @@ For fixed integers $d\ge2$ and $k\ge1$ let the absolute error be
 $$P=n\frac{2^{d-1}-1}{2^d-1}.$$
 
 * If $d$ does not divide $k$, the minimum width has order $n^{\lceil k/d\rceil}$. If $k=dm$, it has order $n^{k(m+1)/(k+1)}$. For three balances at error $3n/7$ this is $n^{3/2}$, with no logarithmic factor.
-* For $k=dm$ and a change $v=o(n)$ of the tolerance, put $N=n^{k/(k+1)}$. The order is $(N+v)^{m+1}$ at error $P-v$ and $n^k/(N+v)^{k-m}$ at error $P+v$.
+* For $k=dm$ and a change of size $0\le v=o(n)$ in the tolerance, put $N=n^{k/(k+1)}$. The order is $(N+v)^{m+1}$ at error $P-v$ and $n^k/(N+v)^{k-m}$ at error $P+v$.
 * Explicit bounds for large $n$ also control the exponent up to $o(1)$ when $k(\log(2k)+d)=o(\log n)$.
 
 **Already known from the earlier parts.** At $d=2$ the error is $n/3$, and the fixed-dimensional orders are Theorem 12 of [Part II](further.tex) for odd $k$ and Theorem 14 of [Part III](thresholds.tex) for even $k$. They are not new here. For a single balance the linear order at every $d$ follows from the binary problem in Part I and exact counting. Theorem 12 also has a different estimate in bits for growing dimension at $d=2$. Part IV reuses the earlier adaptive choice of a deferred balance and the paths through minimum sign counts. New are the orders for several balances at $d\ge3$, the change of width near a threshold and the explicit bounds on the width. A limited literature search found no earlier statement of these.
@@ -31,10 +31,10 @@ $$P=n\frac{2^{d-1}-1}{2^d-1}.$$
 | Question | Answer | Where |
 |---|---|---|
 | Three binary streams with error $t/3$ at every time | $n^{5/3}$, compared with $n^{3/2}/\sqrt{\log n}$ at the end | Section 11, Theorem 13 |
-| Prefix errors $(1-\alpha_i)t/2$ with fixed positive gains summing to an integer $0<m<k$ | $n^{m+2q/(m+1+2q)}$ for $q=k-m$ | Section 11 |
+| Prefix errors $(1-\alpha_i)t/2$ with fixed gains $0<\alpha_i\le1$ summing to an integer $0<m<k$ | $n^{m+2q/(m+1+2q)}$ for $q=k-m$ | Section 11 |
 | $2m$ nonnegative balances with changes in $\lbrace -1,0,1\rbrace$ and terminal error $n/3$ | $n^{2m(m+1)/(2m+1)}$, including $n^{4/3}$ for two | Section 12, Theorem 14 |
 
-When $k\log\log n/\log n$ tends to a positive finite constant, [Sections 13–15](paper.pdf#page=26) determine the exponent to additive $o(1)$ for a fixed common gain, with the subsequence conditions given there. For example, take multiples of three, ratio tending to $3/4$ and error one third of elapsed time. The exponent above $k/3$ tends to $5/6$ for output at the end and $9/5$ for tracking. The difference costs $(29/30+o(1))\log_2 n$ bits.
+When $k\log\log n/\log n$ tends to a positive finite constant, [Sections 13–15](paper.pdf#page=26) determine the exponent to additive $o(1)$ for a fixed common gain $0<\alpha<1$, with the subsequence conditions given there. For example, take multiples of three, ratio tending to $3/4$ and error one third of elapsed time. The exponent above $k/3$ tends to $5/6$ for output at the end and $9/5$ for tracking. The difference costs $(29/30+o(1))\log_2 n$ bits.
 
 **The exact tie is excluded.** The terminal test applies at strict comparisons only. [Section 16](paper.pdf#page=35) gives two sequences with the same limiting data, negative gap and approach rate $\nu=v_*=1$. At the tested width with fractional exponent $4/5$ one succeeds eventually and the other fails eventually. Both have limiting offset $4/5$. This example has not been separately reviewed, and no theorem depends on it.
 
@@ -90,7 +90,7 @@ The corresponding computation is `python3 reproduce.py --core`, optionally with 
 
 ## Limits
 
-The estimates concern worst-case simultaneous updates. They exclude the cost of the clock and transition logic. Updating just one named item per round changes the problem. The fixed-dimensional bounds allow constants depending on fixed positive gains. The middle-range results require a fixed common gain and give no constant-factor width guarantee. The signed even-dimensional result fixes the dimension and asks for terminal answers. The programs do not test probabilistic limit arguments.
+The estimates concern worst-case simultaneous updates. They exclude the cost of the clock and transition logic. Updating just one named item per round changes the problem. The fixed-dimensional bounds allow constants depending on fixed gains in $(0,1]$. The middle-range results require a fixed common gain in $(0,1)$ and give no constant-factor width guarantee. The signed even-dimensional result fixes the dimension and asks for terminal answers. The programs do not test probabilistic limit arguments.
 
 Part IV assumes deterministic terminal answers and balances that stay nonnegative at every step. Its perturbation result fixes the dimension and needs $d$ to divide $k$. Fixed error fractions between the thresholds and the leading constants remain open there.
 
