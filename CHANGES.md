@@ -1,3 +1,7 @@
+# Lean addition · 25 December 2026
+
+* Added `lean/Width.lean` and `lean/Checks.lean` with a proof of the two-stream answer at the start of Part I, and `STATUS.md`, `check.sh` and `lean/AXIOMS.txt`. The papers, programs, data and the seven older Lean files are unchanged.
+
 # Version 3 · 24 December 2026
 
 * Added Part IV in the folder [balances](balances/README.md), a separate paper with programs and data. It treats nonnegative balances at the error fractions (2^(d-1)-1)/(2^d-1) and small changes of the tolerance around them.

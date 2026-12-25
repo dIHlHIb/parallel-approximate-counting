@@ -66,7 +66,17 @@ Both commands together take well under five minutes. The default checks use only
 
 The [new program](computations/regimes.py) checks prefix schedules, 69,853 signed terminal state and balance tuples, 4,270 ordered calendars, 497 strict thirds cases and exact arithmetic for the tie. These are finite tests. See [the supplement](SUPPLEMENT.md) for their scope.
 
-For optional formal checks run `python3 reproduce.py --lean` with Lean 4.19.0 and Std. Set `LEAN` to the executable if needed. All seven modules are built afresh and 32 dependency reports are checked. The modules concern selected ingredients of Parts I and II. No full theorem has been formalized, and nothing in Part IV has a formal check.
+For optional formal checks run `python3 reproduce.py --lean` with Lean 4.19.0 and Std. Set `LEAN` to the executable if needed. All seven modules are built afresh and 32 dependency reports are checked. These seven modules concern selected ingredients of Parts I and II. They prove no numbered theorem of the papers, and nothing in Part IV has a formal check.
+
+## Partial Lean proof
+
+Lean proves the short two-stream answer at the start of Part I. For n = 6b steps and error n/3, a machine with 4(3b+1) states
+answers correctly for both streams on every input. It follows that width (cn)^k is not a general lower bound, already for k = 2.
+Lean does **not** prove Theorem 1 or any other numbered theorem of Parts I to IV. The older files in [lean](lean) prove single
+steps of the arguments.
+
+Run `sh check.sh` with Python 3 and Lean 4.19.0 on PATH, or set `LEAN` to the executable. It takes about 10 seconds and checks all
+nine files. The option `--lean` above checks the seven older files only. See [STATUS.md](STATUS.md) for the statement comparison.
 
 ## Build the paper
 
